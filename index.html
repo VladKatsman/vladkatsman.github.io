@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Projects in doodles</title>
-<meta name="claude:search" content="The home page of a computer vision portfolio told with hand-drawn doodles. Two large drawn cards open the projects: change the hair color in a photo, and find farm fields in satellite images. Bright yellow and pink, marker-style lettering, illustrated portfolio.">
+<meta name="claude:search" content="The home page of a computer vision portfolio told with hand-drawn doodles. Three large drawn cards open the projects: change the hair color in a photo, find farm fields in satellite images, and recognize products at a self-checkout. Bright yellow and pink, marker-style lettering, illustrated portfolio.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17102c);--ink:light-dark(#1b1b1f,#f6f1ff);--sun:light-dark(#ffd53d,#33235f);--pink:light-dark(#d9126f,#ff6db0);--soft:light-dark(#4a4650,#cdc3e6)}
@@ -28,6 +28,7 @@ p{margin:10px 0 0;max-width:62ch}
 <div class="cards">
 <a href="hair.html"><svg id="hair" class="paper" viewBox="-330 -150 660 400" role="img" aria-label="Doodle of three heads with brown, pink and blue hair"></svg><h2>Change the hair color, and nothing else</h2><p class="fact">DeepNan, 2018&#8288;–&#8288;2019</p><p>Find every bit of hair in a photo and leave the skin alone.</p></a>
 <a href="fields.html"><svg id="land" class="paper" viewBox="0 0 660 400" role="img" aria-label="Doodle of farm fields from above, with their borders marked"></svg><h2>Find farm fields from space</h2><p class="fact">Ricult, 2019</p><p>Turn a satellite image into field borders with map coordinates.</p></a>
+<a href="checkout.html"><svg id="shop" class="paper" viewBox="0 0 660 400" role="img" aria-label="Doodle of a camera above a scale with milk, soda and chocolate"></svg><h2>A self-checkout that sees your products</h2><p class="fact">Supersmart, 2019&#8288;–&#8288;2023</p><p>Recognize every product on the scale with one camera.</p></a>
 </div></div></main>
 <footer class="band"><div class="in"><small>Every picture here is a doodle. There are no company images, data or real model results. More projects are coming.</small></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
@@ -45,4 +46,11 @@ const X=[[-60,96],[108,226],[238,370],[450,560],[572,740]],Y=[[-50,76],[88,206],
 X.forEach(([a,c],i)=>Y.forEach(([b,d],j)=>{const k=C[(i*2+j*3)%5],p=D(a,b,c,d);q('path',[p],{fill:k[0],strokeWidth:1.6});q('path',[p],{stroke:'none',fill:k[1],fillStyle:'hachure',hachureGap:12,fillWeight:1.3,hachureAngle:(i+j)%2?4:-84});
 if(i&&i<4&&j&&j<3){q('path',[p],{stroke:'#d9126f',strokeWidth:5,fill:'#d9126f55',roughness:.6});for(const[u,v]of[[a,b],[c,b],[c,d],[a,d]])q('circle',[...W(u,v),13],{fill:'#fff',stroke:'#d9126f',strokeWidth:3,roughness:.4})}}));
 let r=[],l=[];for(let y=-40;y<=440;y+=30){const x=410+9*Math.sin(y/50);r.push(W(x+26,y));l.unshift(W(x-26,y))}q('path',['M'+r.concat(l).map(p=>p.map(v=>v.toFixed(1)).join()).join('L')+'Z'],{fill:'#8fd3f5'});
+{const s=$('shop'),d=pen(s),word=(x,y,t,f,c,a=0)=>{const n=document.createElementNS(NS,'text');n.setAttribute('transform',`translate(${x},${y}) rotate(${a})`);n.setAttribute('text-anchor','middle');n.setAttribute('style',`font:800 ${f}px "Shantell Sans"`);n.setAttribute('fill',c);n.textContent=t;s.append(n)};
+d('path',['M330,98L120,326L540,326Z'],{fill:'#ffe68a',stroke:'none'});d('line',[330,-4,330,30],{strokeWidth:8});d('rectangle',[284,30,92,50],{fill:'#3b3b46'});d('circle',[330,88,32],{fill:'#8fd3f5'});
+d('rectangle',[-10,362,680,60],{fill:'#8fd0ea'});d('rectangle',[190,342,280,20],{fill:'#cfd3da'});d('rectangle',[110,324,440,18],{fill:'#f3f5f8'});
+d('path',['M152,324L152,180L174,148L222,148L244,180L244,324Z'],{fill:'#fff'});d('path',['M152,180L174,148L222,148L244,180Z'],{fill:'#bfe0ff'});d('path',['M152,270Q176,250 198,268T244,262L244,324L152,324Z'],{fill:'#4a90e8'});word(198,236,'Milk',34,'#1b1b1f');
+d('rectangle',[272,204,78,120],{fill:'#e8453c'});d('ellipse',[311,204,78,18],{fill:'#cfd3da'});word(322,266,'Soda',32,'#fff',-90);
+d('rectangle',[376,248,156,76],{fill:'#7a3fb5'});d('rectangle',[376,302,156,22],{fill:'#ffd53d'});word(454,290,'Choco',34,'#fff');
+for(const[x,y,w,g]of[[142,138,112,194],[262,186,98,146],[366,238,176,94]])d('rectangle',[x,y,w,g],{stroke:'#d9126f',strokeWidth:4.5,roughness:.5})}
 }</script></body></html>
