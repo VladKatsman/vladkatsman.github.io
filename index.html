@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projects in doodles</title>
+<meta name="claude:search" content="A portfolio page that explains a computer vision project with hand-drawn doodles. The visitor steps through a drawn street photo: find the person, zoom in, find the head, zoom in, outline the hair, then pick a new hair color. Bright yellow and pink, marker-style lettering, interactive explainer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17102c);--ink:light-dark(#1b1b1f,#f6f1ff);--sun:light-dark(#ffd53d,#33235f);--pink:light-dark(#d9126f,#ff6db0);--mint:light-dark(#bdf0df,#173f45);--soft:light-dark(#4a4650,#cdc3e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Shantell Sans","Comic Sans MS",cursive,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,44px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.sun{background:var(--sun)}.mint{background:var(--mint)}
+header .in{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between}
+header b{font-size:22px;font-weight:800}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:4px}
+nav{display:flex;gap:20px}nav a{padding-block:10px}
+h1,h2{font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(28px,3.4vw,40px)}
+p{margin:12px 0 0;max-width:62ch}
+.hero{display:grid;gap:20px 40px;grid-template-columns:minmax(0,1fr)}
+.paper{background:#fff;border:3px solid #1b1b1f;border-radius:14px 18px 12px 20px/18px 12px 20px 14px;display:block;width:100%;--ink:#1b1b1f;--pink:#d9126f;color:#1b1b1f}
+#steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+button{font:inherit;font-weight:600;font-size:16px;line-height:1.2;color:var(--ink);background:none;border:3px solid var(--ink);border-radius:12px 16px 11px 15px;min-height:46px;padding:6px 2px;cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#say{min-height:7.4em}#say h3{font-size:24px;line-height:1.15;margin:20px 0 0;font-weight:800}#say p{margin-top:6px}
+#go{background:light-dark(#d9126f,#ff6db0);color:light-dark(#fff,#17102c);border-color:var(--ink);padding-inline:22px;font-size:18px}
+#dye{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#dye[hidden]{display:none}
+#dye button{width:46px;padding:0;border-radius:50% 46% 52% 48%}#dye button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
+.pair{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:24px}
+figure{margin:0}figcaption{margin-top:10px}figcaption b{font-size:21px;display:block;line-height:1.2}
+.fact{font-weight:600;color:var(--soft);margin-top:10px}
+small{font-size:15px;color:var(--soft)}
+@media(min-width:960px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,8fr);align-items:start}#slot{min-height:60px}}
+</style></head><body>
+<header class="band sun" style="padding-bottom:0"><div class="in"><div><b>Vlad Katsman</b> &nbsp;Computer vision projects, in doodles</div>
+<nav><a href="https://www.linkedin.com/in/katsmanv">LinkedIn</a><a href="mailto:katsmanva@gmail.com">katsmanva@gmail.com</a></nav></div></header>
+<main>
+<section class="band sun"><div class="in hero">
+<div><h1>Change the hair color, and nothing else</h1>
+<p class="fact">DeepNan, applied researcher, 2018&#8288;–&#8288;2019</p>
+<p>A person uploads any photo and tries a new hair color. The hard part is to find every bit of hair and leave the skin alone.</p>
+<div id="say" aria-live="polite"></div>
+<button id="go"></button><div id="slot"><div id="dye" hidden></div></div></div>
+<div><svg id="stage" class="paper" viewBox="0 0 1200 760" role="img" aria-label="Doodle of a street with a person walking a dog"></svg><div id="steps"></div></div>
+</div></section>
+<section class="band"><div class="in"><h2>Why zoom in twice?</h2>
+<p>A model reads every image at the same small size. In the whole photo, the hair is only a few dots. After two zooms it fills the image, so the model can follow its edge.</p>
+<div class="pair"><figure><svg id="far" class="paper"></svg><figcaption><b id="farN"></b>The whole photo, as the model sees it</figcaption></figure>
+<figure><svg id="near" class="paper"></svg><figcaption><b id="nearN"></b>The head only, at the same image size</figcaption></figure></div></div></section>
+<section class="band mint"><div class="in"><h2>To find hair better, I taught it faces</h2>
+<p>The open dataset had only one label: hair. The model often colored a piece of forehead or cheek. I labeled the faces by hand as a second class. Now the model knew what hair is next to, and its hair outline became much more precise.</p>
+<div class="pair"><figure><svg id="bad" class="paper" viewBox="-190 -118 380 262" role="img" aria-label="Doodle head with the hair color spilling onto the face"></svg><figcaption><b>One label: hair</b>The color spills onto the face</figcaption></figure>
+<figure><svg id="good" class="paper" viewBox="-190 -118 380 262" role="img" aria-label="Doodle head with a clean line between hair and face"></svg><figcaption><b>Two labels: hair and face</b>The color stops where the face begins</figcaption></figure></div></div></section>
+</main>
+<footer class="band"><div class="in"><small>Every picture here is a doodle that shows the idea. There are no company images, data or real model results. More projects are coming.</small></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script>{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',INK='var(--ink)',HAIR='var(--hair,#7b4a2c)';
+const el=(p,t,a={})=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
+const H={back:'M-20,-92C-90,-95 -108,-30 -98,20C-92,60 -120,90 -104,130C-80,150 -50,140 -40,112L40,112C50,140 84,150 106,128C118,92 92,60 98,18C108,-34 84,-98 14,-94C2,-100 -10,-98 -20,-92Z',
+ neck:'M-18,58L-20,112L20,112L18,58Z',face:'M-51,-10C-53,40 -30,76 0,79C30,76 53,40 51,-10C48,-60 -48,-60 -51,-10Z',
+ bang:'M-58,18C-68,-40 -42,-84 6,-86C54,-84 68,-40 59,18C54,-12 42,-32 18,-46C-4,-26 -44,-20 -58,18Z'};
+const B={coat:'M676,338C655,342 646,356 642,380L622,524C660,536 740,536 778,524L758,380C754,356 745,342 724,338Z',
+ armL:'M652,358C626,392 610,430 614,476L636,478C640,442 650,424 662,402Z',armR:'M748,358C778,388 798,414 816,438L800,454C776,434 756,414 742,400Z',
+ legL:'M666,530L662,662L690,662L697,532Z',legR:'M704,532L712,662L740,662L735,530Z',
+ dog:'M905,590C930,572 985,574 1010,590C1022,606 1018,632 1004,638L912,638C896,630 894,604 905,590Z',dogHead:'M862,566C866,542 900,532 918,548C932,562 926,592 908,598C886,602 846,598 846,586C848,576 856,574 862,566Z',
+ shop:'M70,180L330,176L332,680L70,680Z',tree:'M1010,300C970,250 1010,190 1060,200C1080,150 1160,160 1160,215C1200,240 1190,310 1140,318C1110,350 1040,345 1010,300Z'};
+let seed=7;
+const pen=(svg,g)=>{const r=rough.svg(svg);return(m,args,o={})=>{const n=r[m](...args,{stroke:INK,strokeWidth:2.4,roughness:1.1,bowing:1,fillStyle:'solid',seed:seed++,preserveVertices:true,...o});n.querySelectorAll('path').forEach(p=>p.setAttribute('vector-effect','non-scaling-stroke'));g.append(n);return n}};
+const head=(svg,g,o={})=>{const d=pen(svg,g),s={roughness:1.4},line=(p,c)=>d('path',[p],{...s,...c});
+ line(H.back,{fill:HAIR});line(H.neck,{fill:'#f3c3a2'});line(H.face,{fill:'#f9d2b4'});
+ if(o.spill)d('path',['M-50,-12C-30,-34 8,-40 22,-30C30,-14 6,-8 -8,-2C-20,8 -26,30 -38,40C-48,30 -52,8 -50,-12Z'],{fill:HAIR,stroke:'none'}),d('path',['M50,6C38,16 34,36 40,50C48,40 52,20 50,6Z'],{fill:HAIR,stroke:'none'});
+ for(const x of[-21,21])d('circle',[x,14,33],{roughness:.9}),d('circle',[x,15,7],{fill:INK,roughness:.6}),line(`M${x-13},-12Q${x},-20 ${x+13},-12`);
+ line('M-5,12Q0,7 5,12');line('M1,24Q8,36 -2,37');line('M-17,51Q0,65 18,50');
+ line(H.bang,{fill:HAIR});
+ for(const p of['M-76,-30C-88,10 -78,50 -90,104','M-66,20C-72,60 -70,90 -80,128','M76,-30C88,10 78,50 90,104','M68,24C72,60 70,90 78,126','M4,-80C-30,-74 -46,-46 -50,-10','M10,-80C36,-72 50,-46 53,-12'])line(p,{stroke:'#0006',strokeWidth:2});
+ return d};
+const st=$('stage'),sc=el(st,'g'),p=pen(st,sc),F=o=>({...o});
+// street
+p('circle',[610,96,92],{fill:'#ffd53d'});p('path',['M380,120C392,92 430,92 440,112C462,98 490,112 484,134L372,136C362,132 366,120 380,120Z'],{fill:'#e8f4ff'});
+p('path',[B.shop],{fill:'#bfe3ff'});p('rectangle',[96,206,210,56],{fill:'#fff'});el(sc,'text',{x:201,y:244,'text-anchor':'middle','font-size':29,'font-weight':800,fill:INK}).textContent='Photo shop';
+for(let i=0;i<6;i++)p('path',[`M${70+i*44},290L${114+i*44},290L${110+i*44},338Q${88+i*44},352 ${66+i*44},338Z`],{fill:i%2?'#fff':'#ff8f6b'});
+p('rectangle',[96,372,120,190],{fill:'#fff'});p('rectangle',[238,372,74,308],{fill:'#ffb38f'});p('circle',[252,530,9],{fill:INK});p('line',[110,540,190,396],{stroke:'#9ab'});
+p('line',[478,680,478,250]);p('line',[486,680,486,250]);p('path',['M456,250L508,250L498,196L466,196Z'],{fill:'#ffd53d'});
+p('path',['M1072,326L1066,680L1106,680L1098,326Z'],{fill:'#c98e5b'});p('path',[B.tree],{fill:'#5fc27e',fillStyle:'hachure',hachureGap:9,fillWeight:3});
+p('circle',[392,628,100]);p('circle',[548,628,100]);p('path',['M392,628L440,556L516,556L470,628ZM440,556L470,628M516,556L548,628M516,556L508,530L532,526M440,556L434,540M420,538L450,538'],{stroke:'#d9126f',strokeWidth:3});
+p('line',[0,682,1200,680],{strokeWidth:3});for(const x of[120,360,600,860,1080])p('line',[x,716,x+90,714],{stroke:'#aaa'});
+// person and dog
+for(const k of['legL','legR'])p('path',[B[k]],{fill:'#3f5bd8'});for(const x of[668,732])p('ellipse',[x,670,62,26],{fill:INK});
+p('path',[B.armL],{fill:'#ff7a59'});p('path',[B.armR],{fill:'#ff7a59'});p('circle',[812,450,20],{fill:'#f9d2b4'});p('circle',[625,484,20],{fill:'#f9d2b4'});
+p('path',[B.coat],{fill:'#ff8a66'});p('line',[700,352,702,526]);for(const y of[390,430,470])p('circle',[713,y,9],{fill:'#fff',roughness:.3});
+p('path',['M814,452C850,520 870,560 914,588'],{stroke:'#d9126f',strokeWidth:3});
+for(const x of[918,936,984,1000])p('line',[x,634,x,676],{strokeWidth:7});p('path',['M1010,594C1034,580 1038,556 1030,540'],{strokeWidth:6});
+p('path',[B.dog],{fill:'#e9b872'});p('path',[B.dogHead],{fill:'#e9b872'});p('circle',[886,562,6],{fill:INK});p('circle',[848,584,10],{fill:INK});p('path',['M908,546C926,546 934,570 926,586C914,584 908,566 908,546Z'],{fill:'#a66f35'});
+const hg=el(sc,'g',{transform:'translate(700,300) scale(.34)'});head(st,hg);
+// overlays
+const tag=(x,y,w,h,t,f)=>{const g=el(st,'g');pen(st,g)('rectangle',[x,y,w,h],{stroke:'var(--pink)',strokeWidth:4.5,roughness:f/20});const W=t.length*f*.6+f*.8;el(g,'rect',{x,y:y-f*1.5,width:W,height:f*1.5,fill:'var(--pink)',rx:f*.2});el(g,'text',{x:x+f*.4,y:y-f*.42,'font-size':f,'font-weight':800,fill:'#fff'}).textContent=t;return g};
+const boxP=tag(592,232,242,456,'person',26),boxH=tag(650,258,100,98,'head',13);
+const mask=el(st,'g',{transform:'translate(700,300) scale(.34)'}),mp=pen(st,mask);
+const cut=el(mask,'mask',{id:'cut',maskUnits:'userSpaceOnUse',x:-200,y:-200,width:400,height:400});el(cut,'path',{d:'M-200,-200H200V200H-200Z',fill:'#fff'});for(const k of['face','neck'])el(cut,'path',{d:H[k],fill:'#000'});
+for(const[k,c]of[['back','url(#cut)'],['bang','']]){const n=mp('path',[H[k]],{stroke:'none',fill:'var(--pink)',fillStyle:'hachure',hachureGap:8,fillWeight:3,hachureAngle:k=='back'?-41:-40});if(c)n.setAttribute('mask',c);const e=el(mask,'path',{d:H[k],fill:'none',stroke:'var(--pink)','stroke-width':5,'stroke-dasharray':'12 8','vector-effect':'non-scaling-stroke'});if(c)e.setAttribute('mask',c)}
+const full=[0,0,1200,760],body=[304,208,792,501.6],face=[614,252,172,108.9];
+const S=[['Photo','Start with any photo','A street, a shop, a bike, a dog and, somewhere, some hair.',full],
+['Person','Find the person','The first model draws a box around the person. The street is no longer important.',full,boxP],
+['Head','Zoom in, then find the head','Cut out the person and look again. In the larger picture, the head is easy to find.',body,boxH],
+['Hair','Zoom in, then outline the hair','Now the hair fills the picture. The last model decides for every pixel: hair or not hair.',face,mask],
+['Color','Change the color','Pick a color. Only the pixels marked as hair change.',face]];
+let i=1,cur=[...full],raf,out=false;const still=matchMedia('(prefers-reduced-motion:reduce)');
+const fly=to=>{cancelAnimationFrame(raf);const a=[...cur],t0=performance.now(),D=still.matches?1:900;const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/D)),e=k<.5?4*k**3:1-((2-2*k)**3)/2,w=a[2]*(to[2]/a[2])**e,q=a[2]===to[2]?e:(w-a[2])/(to[2]-a[2]);cur=[a[0]+(to[0]-a[0])*q,a[1]+(to[1]-a[1])*q,w,a[3]+(to[3]-a[3])*q];st.setAttribute('viewBox',cur.join(' '));if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+$('steps').innerHTML=S.map((s,n)=>`<button id="s${n}">${s[0]}</button>`).join('');
+const C=[['Brown','#7b4a2c'],['Copper','#d9622b'],['Blonde','#f2c14e'],['Pink','#f55fa6'],['Blue','#3d7bf0'],['Mint','#35c2a0'],['Lilac','#a67bf0']];
+$('dye').innerHTML=C.map(([n,c],k)=>`<button id="c${k}" aria-label="${n}" title="${n}" style="background:${c}"></button>`).join('');
+const dye=k=>{document.documentElement.style.setProperty('--hair',C[k][1]);C.forEach((_,n)=>$('c'+n).setAttribute('aria-pressed',n===k))};
+const show=(n,move=true)=>{i=n;out=false;const s=S[n];$('say').innerHTML=`<h3>${s[1]}</h3><p>${s[2]}</p>`;[boxP,boxH,mask].forEach(g=>g.style.display=g===s[4]?'':'none');S.forEach((_,k)=>$('s'+k).setAttribute('aria-pressed',k===n));$('dye').hidden=n<4;$('go').textContent=n<4?'Next: '+S[n+1][0].toLowerCase():'See the whole photo';if(move)fly(s[3])};
+S.forEach((_,k)=>$('s'+k).onclick=()=>show(k));C.forEach((_,k)=>$('c'+k).onclick=()=>dye(k));
+$('go').onclick=()=>{if(i<4){show(i+1);if(i===4)dye(3)}else{out=!out;fly(out?full:face);$('go').textContent=out?'Zoom in again':'See the whole photo'}};
+dye(0);show(1,false);
+// what the model sees
+const cx=document.createElement('canvas').getContext('2d'),P2=o=>Object.fromEntries(Object.entries(o).map(([k,d])=>[k,new Path2D(d)])),h=P2(H),b=P2(B);
+const at=(x,y)=>{const u=(x-700)/.34,v=(y-300)/.34,hit=(q,X,Y)=>cx.isPointInPath(q,X,Y);if(hit(h.bang,u,v))return'H';if(hit(h.face,u,v)||hit(h.neck,u,v))return'#f3b48c';if(hit(h.back,u,v))return'H';
+ for(const[k,c]of[['coat','#ff8a66'],['armL','#ff8a66'],['armR','#ff8a66'],['legL','#3f5bd8'],['legR','#3f5bd8'],['dog','#dba45a'],['dogHead','#dba45a'],['shop','#a9d6f7'],['tree','#5fc27e']])if(hit(b[k],x,y))return c;return y>680?'#b9b9c2':'#e4e4ea'};
+const dots=(id,v,N=56)=>{const M=Math.round(N*v[3]/v[2]),q=v[2]/N;let n=0,s='';for(let r=0;r<M;r++)for(let c=0;c<N;c++){const k=at(v[0]+(c+.5)*q,v[1]+(r+.5)*v[3]/M);if(k==='H')n++;s+=`<circle cx="${c+.5}" cy="${r+.5}" r="${k==='H'?.47:.4}" style="fill:${k==='H'?'var(--hair)':k}"/>`}$(id).setAttribute('viewBox',`-1 -1 ${N+2} ${M+2}`);$(id).innerHTML=s;$(id).setAttribute('role','img');$(id).setAttribute('aria-label',n+' dots of hair');$(id+'N').textContent=n+' dots of hair'};
+dots('far',full);dots('near',face);
+head($('bad'),el($('bad'),'g'),{spill:true});head($('good'),el($('good'),'g'));
+}</script></body></html>
