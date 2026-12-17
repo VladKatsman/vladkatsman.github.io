@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farm fields from space</title>
+<meta name="claude:search" content="A portfolio page that explains a computer vision project with hand-drawn doodles. The visitor steps through a drawn satellite view of farmland: pick an area, cut it into overlapping tiles, watch the model read one tile, join the tiles, split two joined fields with a slider, and put the borders back on the map. Bright yellow and pink, marker-style lettering, interactive explainer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17102c);--ink:light-dark(#1b1b1f,#f6f1ff);--sun:light-dark(#ffd53d,#33235f);--pink:light-dark(#d9126f,#ff6db0);--mint:light-dark(#bdf0df,#173f45);--soft:light-dark(#4a4650,#cdc3e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Shantell Sans","Comic Sans MS",cursive,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,44px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.sun{background:var(--sun)}.mint{background:var(--mint)}
+header .in{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between}
+header b{font-size:22px;font-weight:800}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:4px}
+nav{display:flex;flex-wrap:wrap;gap:0 20px}nav a{padding-block:10px}
+h1,h2{font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(28px,3.4vw,40px)}
+p{margin:12px 0 0;max-width:62ch}
+.hero{display:grid;gap:20px 40px;grid-template-columns:minmax(0,1fr)}
+.paper{background:#fff;border:3px solid #1b1b1f;border-radius:14px 18px 12px 20px/18px 12px 20px 14px;display:block;width:100%;--ink:#1b1b1f;--pink:#d9126f;--ring:#3a22d6;color:#1b1b1f}
+#steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:12px}
+button{font:inherit;font-weight:600;font-size:16px;line-height:1.2;color:var(--ink);background:none;border:3px solid var(--ink);border-radius:12px 16px 11px 15px;min-height:46px;padding:6px 2px;cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#say{min-height:8.4em}#say h3{font-size:24px;line-height:1.15;margin:20px 0 0;font-weight:800}#say p{margin-top:6px}
+#go{background:light-dark(#d9126f,#ff6db0);color:light-dark(#fff,#17102c);border-color:var(--ink);padding-inline:22px;font-size:18px}
+#knife{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin-top:8px}#knife[hidden]{display:none}#n{font-size:21px;font-weight:800;white-space:nowrap}
+input[type=range]{flex:1 1 160px;height:44px;margin:0;accent-color:var(--pink);cursor:pointer}
+.pair{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:24px}
+figure{margin:0}figcaption{margin-top:10px}figcaption b{font-size:21px;display:block;line-height:1.2}
+.fact{font-weight:600;color:var(--soft);margin-top:10px}
+small{font-size:15px;color:var(--soft)}
+@media(max-width:520px){#steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:960px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,8fr);align-items:start}#say{min-height:9.2em}}
+</style></head><body>
+<header class="band sun" style="padding-bottom:0"><div class="in"><div><b>Vlad Katsman</b> &nbsp;Computer vision projects, in doodles</div>
+<nav><a href="index.html">All projects</a><a href="https://www.linkedin.com/in/katsmanv">LinkedIn</a><a href="mailto:katsmanva@gmail.com">katsmanva@gmail.com</a></nav></div></header>
+<main>
+<section class="band sun"><div class="in hero">
+<div><h1>Find farm fields from space</h1>
+<p class="fact">Ricult, computer vision engineer, 2019<br>Proof of concept</p>
+<p>The goal was to find every field in a satellite image automatically. I suggested this project and did it end to end: the idea, the KPIs, the annotations, the work with people in the field, the model, and the way back to map coordinates.</p>
+<div id="say" aria-live="polite"></div>
+<button id="go"></button></div>
+<div><svg id="stage" class="paper" viewBox="0 0 1200 760" role="img" aria-label="Doodle of farmland from above, with a river, a road, houses and a patch of sand"></svg><div id="steps"></div><div id="knife" hidden><label for="cut">Drag to shrink, then grow back</label><input id="cut" type="range" min="0" max="100" value="0"><b id="n"></b></div></div>
+</div></section>
+<section class="band"><div class="in"><h2>Why find the fields?</h2>
+<p>Ricult had an algorithm that takes satellite sensor data and predicts the growing conditions on a farm. It needs to know where the farm land is. Borders drawn by hand are hard to get, so my part was to find them automatically.</p>
+<div class="pair"><figure><svg id="all" class="paper" role="img" aria-label="Dots of sensor data over the whole area"></svg><figcaption><b>Sensor data for the whole area</b>The road, the river and the houses are in it too</figcaption></figure>
+<figure><svg id="only" class="paper" role="img" aria-label="Dots of sensor data only inside the fields"></svg><figcaption><b>Sensor data for the fields</b>Only the places where something grows</figcaption></figure></div></div></section>
+<section class="band mint"><div class="in"><h2>The border line became a class</h2>
+<p>At first the model had two answers: field or not field. Neighbors melted into one big shape, because only a thin path divides them.</p>
+<p>So I added a third answer: the border line around each field. It cuts the marked area into separate objects. A model that only labels pixels starts to work like a detector and finds the fields one by one. In training, mistakes on the border line cost the most.</p>
+<div class="pair"><figure><svg id="melt" class="paper" role="img" aria-label="Four fields marked as one big shape"></svg><figcaption><b>Field or not field</b>One big shape</figcaption></figure>
+<figure><svg id="ring" class="paper" role="img" aria-label="Four fields, each with a border line around it"></svg><figcaption><b>With the border line</b>Four separate fields</figcaption></figure></div></div></section>
+<section class="band"><div class="in"><h2>Why do the tiles overlap?</h2>
+<p>At the edge of a tile the model sees only a part of a field, so it makes more mistakes there. Every tile is a bit bigger than it has to be. After the model is done, the weak edges are cut off and the good middle parts are put together.</p>
+<div class="pair"><figure><svg id="side" class="paper" role="img" aria-label="A field with a gap where two tiles meet"></svg><figcaption><b>Tiles side by side</b>The field breaks where they meet</figcaption></figure>
+<figure><svg id="over" class="paper" role="img" aria-label="A complete field across two overlapping tiles"></svg><figcaption><b>Tiles that overlap</b>The field stays whole</figcaption></figure></div></div></section>
+<section class="band mint"><div class="in"><h2>What I would do today</h2>
+<p>Two looks instead of one. A quick look at the whole area finds the zones, such as farm land or a living area. Then a close look at each zone finds every object in it, draws its border and says what it is.</p>
+<div class="pair"><figure><svg id="zones" class="paper" role="img" aria-label="The whole area with three boxes: two zones of farm land and a living area"></svg><figcaption><b>A quick look</b>Find the zones</figcaption></figure>
+<figure><svg id="close" class="paper" role="img" aria-label="A close view with every house and every field marked and named"></svg><figcaption><b>A close look</b>Find and name every object</figcaption></figure></div></div></section>
+<section class="band sun"><div class="in"><h2>How good was it?</h2>
+<p>Very good for a proof of concept. It was not ready to be a product yet.</p>
+<p><a href="hair.html">Next project: change the hair color, and nothing else</a></p></div></section>
+</main>
+<footer class="band"><div class="in"><small>Every picture here is a doodle that shows the idea. There are no company images, data or real model results. The coordinates are made up.</small></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script>{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',INK='var(--ink)',PINK='var(--pink)',RING='var(--ring)';
+const el=(p,t,a={})=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
+let seed=3;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const pen=(svg,g)=>{const r=rough.svg(svg);return(m,args,o={})=>{const n=r[m](...args,{stroke:INK,strokeWidth:2,roughness:1,bowing:1,fillStyle:'solid',seed:1+Math.floor(rnd()*1e6),preserveVertices:true,...o});n.querySelectorAll('path').forEach(p=>p.setAttribute('vector-effect','non-scaling-stroke'));g.append(n);return n}};
+// the land: a bent grid of fields
+const W=(x,y)=>[x+.07*(y-380)+9*Math.sin(y/95),y-.05*(x-600)+8*Math.sin(x/120)];
+const X=[[-60,126],[136,286],[296,436],[446,596],[606,720],[804,944],[954,1086],[1096,1270]],Y=[[-50,104],[114,244],[254,382],[418,530],[540,650],[660,830]];
+const D=a=>'M'+a.map(q=>q.map(v=>v.toFixed(1)).join(',')).join('L')+'Z';
+const round=(a,r)=>{const n=a.length;let d='';a.forEach((b,i)=>{const p=a[(i+n-1)%n],q=a[(i+1)%n],to=(u,v)=>{const L=Math.hypot(v[0]-u[0],v[1]-u[1]),k=Math.min(r/L,.45);return(u[0]+(v[0]-u[0])*k).toFixed(1)+','+(u[1]+(v[1]-u[1])*k).toFixed(1)};d+=(i?'L':'M')+to(b,p)+'Q'+b.map(v=>v.toFixed(1))+' '+to(b,q)});return d+'Z'};
+const quad=(x0,y0,x1,y1,j=4)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]].map(([x,y])=>{const q=W(x,y);return[q[0]+(rnd()-.5)*j*2,q[1]+(rnd()-.5)*j*2]});
+const wide={'0,1':[0,2],'1,3':[2,3],'3,4':[4,4],'1,0':[2,0],'6,2':[7,2],'6,5':[7,5]},skip=new Set(['0,2','2,3','4,4','2,0','7,2','7,5','5,0','5,1','6,0','6,1','5,3','5,4','4,3']);
+const F=[];for(let r=0;r<6;r++)for(let c=0;c<8;c++){const k=c+','+r;if(skip.has(k))continue;const[e,f]=wide[k]||[c,r];F.push({k,p:quad(X[c][0],Y[r][0],X[e][1],Y[f][1])})}
+F.push({k:'a',p:quad(606,418,720,468)},{k:'b',p:quad(606,478,720,530)});
+const G=Object.fromEntries(F.map(f=>[f.k,f]));
+const inset=(p,d)=>{const cx=p.reduce((s,q)=>s+q[0],0)/4,cy=p.reduce((s,q)=>s+q[1],0)/4;return p.map(q=>[q[0]-Math.sign(q[0]-cx)*d,q[1]-Math.sign(q[1]-cy)*d])};
+F.forEach(f=>{f.m=inset(f.p,5);f.d=round(f.m,16)});
+const sand=quad(808,424,944,650,8);
+const strip=(a,b,fn)=>{const u=[],v=[];for(let t=a;t<=b;t+=40){const[p,q]=fn(t);u.push(W(...p));v.unshift(W(...q))}return u.concat(v)};
+const river=strip(-80,840,y=>{const x=762+10*Math.sin(y/70);return[[x-27,y],[x+27,y]]}),road=strip(-80,1290,x=>[[x,388],[x,412]]);
+const st=$('stage'),sc=el(st,'g',{id:'sc'}),p=pen(st,sc);
+el(sc,'rect',{x:-200,y:-200,width:1600,height:1200,fill:'#dcc7a3'});
+const COL=[['#93d474','#4f9e46'],['#62bb70','#2f7f45'],['#f0d26c','#b98f1d'],['#c99f72','#8d623b'],['#bfe06e','#7da32c'],['#e2bd7c','#a97a35'],['#7fd096','#3c8f5a']];
+F.forEach((f,i)=>{const c=COL[(i*5+(i>>2))%7];p('path',[D(f.p)],{fill:c[0],strokeWidth:1.6});p('path',[D(f.p)],{stroke:'none',fill:c[1],fillStyle:'hachure',hachureGap:i%3?9:14,fillWeight:1.3,hachureAngle:i%2?4:-84,roughness:.7})});
+p('path',[round(sand,36)],{fill:'#f7e7bf',strokeWidth:1.6});for(let i=0;i<70;i++){const a=rnd(),b=rnd();const q=W(822+a*108,440+b*196);el(sc,'circle',{cx:q[0],cy:q[1],r:1.8,fill:'#b99755'})}
+p('path',[D(river)],{fill:'#8fd3f5'});for(const y of[60,180,300,480,600,700]){const q=W(756+10*Math.sin(y/70),y);p('path',[`M${q[0]-12},${q[1]}q6,-7 12,0t12,0`],{stroke:'#2f86b5'})}
+p('path',[D(road)],{fill:'#b9b4ae'});for(let x=-40;x<1260;x+=60){const a=W(x,400),b=W(x+28,400);p('line',[...a,...b],{stroke:'#fff',strokeWidth:3,roughness:.5})}
+{const a=W(734,386),b=W(790,386),c=W(790,414),d=W(734,414);p('path',[D([a,b,c,d])],{fill:'#e8e2d8'})}
+const HS=[];for(const[x,y,w,h,c]of[[818,24,50,40,'#ff8f6b'],[888,14,44,52,'#fff'],[960,30,60,40,'#ff8f6b'],[1036,22,40,46,'#ffd53d'],[822,92,44,48,'#fff'],[900,98,62,40,'#ff8f6b'],[990,96,46,50,'#fff'],[826,172,58,40,'#ffd53d'],[918,168,44,50,'#ff8f6b'],[996,176,64,40,'#fff']]){const q=quad(x,y,x+w,y+h,2);HS.push(q);p('path',[D(q)],{fill:c});const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];p('line',w>h?[...m(q[0],q[3]),...m(q[1],q[2])]:[...m(q[0],q[1]),...m(q[3],q[2])])}
+for(const[x,y]of[[130,180],[131,320],[291,470],[441,560],[601,600],[602,300],[880,80],[972,160],[1080,90],[949,300],[949,560],[1091,470],[800,232],[288,60],[800,20],[1070,226]]){const q=W(x,y);p('circle',[...q,26+rnd()*10],{fill:'#3fa35c',roughness:1.6})}
+// two fields with an overgrown path between them
+const A=G['2,1'].m,Bq=G['3,1'].m,mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],lo=.34,hi=.66;
+{const a=G['2,1'].p,b=G['3,1'].p;p('path',[D([mix(a[1],a[2],lo),mix(b[0],b[3],lo),mix(b[0],b[3],hi),mix(a[1],a[2],hi)])],{stroke:'none',fill:'#86c86c'})}
+const joint=round([A[0],A[1],mix(A[1],A[2],lo),mix(Bq[0],Bq[3],lo),Bq[0],Bq[1],Bq[2],Bq[3],mix(Bq[0],Bq[3],hi),mix(A[1],A[2],hi),A[2],A[3]],8);
+// overlays
+const hatch=(d,g,s,c=PINK,a=-41)=>{el(g,'path',{d,fill:c,'fill-opacity':.28});d&&s('path',[d],{stroke:'none',fill:c,fillStyle:'hachure',hachureGap:8,fillWeight:2.6,hachureAngle:a});el(g,'path',{d,fill:'none',stroke:c,'stroke-width':3,'vector-effect':'non-scaling-stroke'})};
+let hn=0;const halo=(d,g,w=18)=>{const c=el(g,'clipPath',{id:'h'+ ++hn});el(c,'path',{d:'M-300,-300H1500V1100H-300Z'+d,'clip-rule':'evenodd'});el(el(g,'g',{'clip-path':`url(#h${hn})`}),'path',{d,fill:'none',stroke:RING,'stroke-width':w,'stroke-linejoin':'round'})};
+const label=(g,x,y,t,f,c=PINK)=>{el(g,'rect',{x,y:y-f*1.5,width:t.length*f*.58+f*.8,height:f*1.5,fill:c,rx:f*.2});el(g,'text',{x:x+f*.4,y:y-f*.42,'font-size':f,'font-weight':800,fill:'#fff'}).textContent=t};
+const R=[150,100,912,556],ll=(x,y)=>(12.39-(y-100)*.00007).toFixed(4)+', '+(65.4+(x-150)*.00007).toFixed(4);
+const place=el(st,'g');{const s=pen(st,place);el(place,'path',{d:`M-200,-200H1400V1000H-200ZM${R[0]},${R[1]}V${R[1]+R[3]}H${R[0]+R[2]}V${R[1]}Z`,fill:'#fff','fill-opacity':.5});s('rectangle',R,{stroke:PINK,strokeWidth:5,roughness:.6});label(place,R[0],R[1]-6,ll(R[0],R[1]),36);label(place,R[0]+R[2]-363,R[1]+R[3]+60,ll(R[0]+R[2],R[1]+R[3]),36)}
+const tiles=el(st,'g');{const s=pen(st,tiles);for(let c=1;c<5;c++)el(tiles,'rect',{x:R[0]+178*c,y:R[1],width:22,height:R[3],fill:PINK,'fill-opacity':.5});for(let r=1;r<3;r++)el(tiles,'rect',{x:R[0],y:R[1]+178*r,width:R[2],height:22,fill:PINK,'fill-opacity':.5});for(let r=0;r<3;r++)for(let c=0;c<5;c++)s('rectangle',[R[0]+178*c,R[1]+178*r,200,200],{strokeWidth:2.6,roughness:.5});el(tiles,'path',{d:`M-200,-200H1400V1000H-200ZM${R[0]},${R[1]}V${R[1]+R[3]}H${R[0]+R[2]}V${R[1]}Z`,fill:'#fff','fill-opacity':.75})}
+const defs=el(st,'defs'),clip=el(defs,'clipPath',{id:'area'});el(clip,'rect',{x:R[0],y:R[1],width:R[2],height:R[3]});
+const inR=f=>f.p.some(q=>q[0]>R[0]&&q[0]<R[0]+R[2]&&q[1]>R[1]&&q[1]<R[1]+R[3]),near=F.filter(inR),pairK=['2,1','3,1'];
+const veil=g=>el(g,'path',{d:`M-200,-200H1400V1000H-200ZM${R[0]},${R[1]}V${R[1]+R[3]}H${R[0]+R[2]}V${R[1]}Z`,fill:'#fff','fill-opacity':.75});
+const cells=[],grow=el(defs,'clipPath',{id:'grow'});
+const marks=el(st,'g');{const g=el(el(marks,'g',{'clip-path':'url(#grow)'}),'g',{id:'mk'}),s=pen(st,g),solo=near.filter(f=>!pairK.includes(f.k));
+ [...solo.map(f=>f.d),joint].forEach(d=>halo(d,g));[...solo.map(f=>f.d),joint].forEach(d=>{hatch(d,g,s)});veil(marks);
+ for(let k=0;k<15;k++){const c=k%5,q=Math.floor(k/5),x=R[0]+178*c+(c&&11),y=R[1]+178*q+(q&&11),a={x,y,width:c%4?178:189,height:q%2?178:189};cells.push([el(grow,'rect',a),el(marks,'rect',{...a,fill:'none',stroke:INK,'stroke-width':2.5})])}}
+const join=v=>cells.forEach(([a,b],k)=>{const on=v*15>=k+.5;a.setAttribute('transform',on?'':'translate(-9999)');b.style.display=on?'none':''});
+// one tile
+const T=[328,278,200],one=el(st,'g'),sweep=el(el(defs,'clipPath',{id:'sweep'}),'rect',{x:T[0],y:T[1],width:0,height:T[2]});
+el(one,'path',{d:`M-200,-200H1400V1000H-200ZM${T[0]},${T[1]}v200h200v-200Z`,fill:'#fff','fill-opacity':.86});el(el(one,'g',{'clip-path':'url(#sweep)'}),'use',{href:'#mk'});
+const late=el(one,'g');el(late,'path',{d:`M${T[0]},${T[1]}h200v200h-200ZM${T[0]+11},${T[1]+11}v178h178v-178Z`,fill:'#ffd53d','fill-opacity':.85});pen(st,late)('rectangle',[T[0]+11,T[1]+11,178,178],{strokeWidth:2,roughness:.3,strokeLineDash:[6,6]});pen(st,one)('rectangle',[...T,200],{strokeWidth:4.5,roughness:.4});
+const beam=el(one,'line',{y1:T[1]-8,y2:T[1]+208,stroke:PINK,'stroke-width':5,'vector-effect':'non-scaling-stroke'});
+for(const[t,lx,ly,q,c]of[['field',250,338,W(352,310),PINK],['border line',532,364,W(508,385),RING],['neither',532,424,W(500,400),'#1b1b1f']]){const w=t.length*12*.58+9.6,x=lx<400?lx+w:lx;el(late,'path',{d:`M${x},${ly-8}L${q}`,stroke:'#fff','stroke-width':7,'vector-effect':'non-scaling-stroke'});el(late,'path',{d:`M${x},${ly-8}L${q}`,stroke:c,'stroke-width':3.5,'vector-effect':'non-scaling-stroke'});el(late,'circle',{cx:q[0],cy:q[1],r:3.4,fill:c,stroke:'#fff','stroke-width':1});label(late,lx,ly,t,12,c)}
+const scan=v=>{sweep.setAttribute('width',T[2]*v);beam.setAttribute('x1',T[0]+T[2]*v);beam.setAttribute('x2',T[0]+T[2]*v);beam.style.display=v>0&&v<1?'':'none';late.style.display=v<1?'none':''};
+const split=el(st,'g'),rub={};const worn=(id,d)=>{const m=el(defs,'mask',{id,maskUnits:'userSpaceOnUse',x:0,y:0,width:1200,height:760});rub[id]=el(m,'path',{d,fill:'#fff',stroke:'#000','stroke-width':0,'stroke-linejoin':'round'});const g=el(split,'g',{mask:`url(#${id})`});return g};
+const gJ=worn('mj',joint),gA=worn('ma',G['2,1'].d),gB=worn('mb',G['3,1'].d);
+for(const[g,d,c,a]of[[gJ,joint,PINK,-41],[gA,G['2,1'].d,PINK,-41],[gB,G['3,1'].d,RING,41]]){el(g,'path',{d,fill:c,'fill-opacity':.45});pen(st,g)('path',[d],{stroke:'none',fill:c,fillStyle:'hachure',hachureGap:8,fillWeight:3,hachureAngle:a})}
+el(split,'path',{d:joint,fill:'none',stroke:INK,'stroke-width':2.5,'stroke-dasharray':'8 7','vector-effect':'non-scaling-stroke'});
+const knife=v=>{const r=26*(v<50?v:100-v)/50,two=v>=50;gJ.style.display=two?'none':'';gA.style.display=gB.style.display=two?'':'none';for(const k in rub)rub[k].setAttribute('stroke-width',2*r);const b=Math.hypot(mix(A[1],A[2],lo)[0]-mix(A[1],A[2],hi)[0],mix(A[1],A[2],lo)[1]-mix(A[1],A[2],hi)[1])/2;$('n').textContent=two||r>b?'2 fields':'1 field'};
+const back=el(st,'g');const inner=near.filter(f=>f.m.every(q=>q[0]>R[0]&&q[0]<R[0]+R[2]&&q[1]>R[1]&&q[1]<R[1]+R[3]));
+{const g=el(back,'g',{'clip-path':'url(#area)'}),s=pen(st,g);near.forEach(f=>{f.o=el(g,'path',{d:D(f.m),fill:'#fff','fill-opacity':.35});s('path',[D(f.m)],{stroke:PINK,strokeWidth:4,roughness:.5});f.m.forEach(q=>el(g,'circle',{cx:q[0],cy:q[1],r:5,fill:'#fff',stroke:PINK,'stroke-width':3}));if(inner.includes(f)){const h=el(g,'path',{d:D(f.m),fill:'transparent',style:'cursor:pointer'});h.onclick=()=>pick(inner.indexOf(f))}});veil(back)}
+const note=el(back,'g',{'pointer-events':'none'});let at=0;
+const pick=n=>{at=n;near.forEach(f=>{f.o.setAttribute('fill','#fff');f.o.setAttribute('fill-opacity',.35)});const f=inner[n];f.o.setAttribute('fill',PINK);f.o.setAttribute('fill-opacity',.6);note.textContent='';const q=f.m[0],x=Math.min(q[0],R[0]+R[2]-343);label(note,x,q[1]-10,ll(...q),34,'#1b1b1f');el(note,'circle',{cx:q[0],cy:q[1],r:9,fill:'#1b1b1f',stroke:'#fff','stroke-width':3})};
+// steps
+const full=[0,0,1200,760],area=[116,72,980,620.7],duo=(()=>{const c=mix(mix(A[0],Bq[1],.5),mix(A[3],Bq[2],.5),.5);return[c[0]-190,c[1]-120.3,380,240.7]})();
+const S=[['Place','Pick a place on the map','The input is a rectangle: the coordinates of two corners. The program gets the satellite images by itself.',full,place],
+['Tiles','Cut it into tiles','The area is too big for one look, so it is cut into small squares. The pink strips show where they overlap.',area,tiles],
+['Model','Look at one tile','The model looks at one tile at a time. For every pixel it says: field, border line, or neither, like this road. The yellow edge is cut off.',[T[0]-99,T[1]-26,398,252],one],
+['Fields','Put the tiles together','Every tile goes through the model in the same way. Then the parts are joined, and a field that was cut by a tile is whole again.',area,marks],
+['Split','One field or two?','When the border line has a gap, two fields come out as one. So each shape is shrunk. If it breaks in two, these are two fields, and each one grows back alone.',duo,split],
+['Map','Put the borders back on the map','Each field becomes a simple outline, and every corner gets its latitude and longitude. Now other algorithms can use it. Tap a field to see its first corner.',area,back]];
+let i=0,cur=[...full],raf,raf2;const still=matchMedia('(prefers-reduced-motion:reduce)');
+const fly=to=>{cancelAnimationFrame(raf);const a=[...cur],t0=performance.now(),T=still.matches?1:900;const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/T)),e=k<.5?4*k**3:1-((2-2*k)**3)/2,w=a[2]*(to[2]/a[2])**e,q=a[2]===to[2]?e:(w-a[2])/(to[2]-a[2]);cur=[a[0]+(to[0]-a[0])*q,a[1]+(to[1]-a[1])*q,w,a[3]+(to[3]-a[3])*q];st.setAttribute('viewBox',cur.join(' '));if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+const play=(ms,fn)=>{cancelAnimationFrame(raf2);fn(0);const t0=performance.now()+950;const f=t=>{const k=still.matches?1:Math.min(1,Math.max(0,(t-t0)/ms));fn(k);if(k<1)raf2=requestAnimationFrame(f)};raf2=requestAnimationFrame(f)};
+$('cut').oninput=e=>{cancelAnimationFrame(raf2);knife(+e.target.value)};
+$('steps').innerHTML=S.map((s,n)=>`<button id="s${n}">${s[0]}</button>`).join('');
+const show=n=>{i=n;cancelAnimationFrame(raf2);const s=S[n];$('say').innerHTML=`<h3>${s[1]}</h3><p>${s[2]}</p>`;S.forEach((q,k)=>{q[4].style.display=k===n?'':'none';$('s'+k).setAttribute('aria-pressed',k===n)});$('knife').hidden=n!==4;$('go').textContent=n<5?'Next: '+S[n+1][0].toLowerCase():'Next field';if(n===2)play(1800,scan);if(n===3)play(2000,join);if(n===4)play(3200,k=>{$('cut').value=k*100;knife(k*100)});if(n===5)pick(7);fly(s[3])};
+S.forEach((_,k)=>$('s'+k).onclick=()=>show(k));$('go').onclick=()=>i<5?show(i+1):pick((at+1)%inner.length);knife(0);show(0);
+// sensor dots
+const cx=document.createElement('canvas').getContext('2d'),P=F.map(f=>new Path2D(D(f.p))),hit=(x,y)=>P.some(q=>cx.isPointInPath(q,x,y));
+const heat=(x,y)=>{const v=Math.sin(x/170+1)+Math.sin(y/120+x/400)+.5*Math.sin((x+y)/60);return v>.75?'#2e9e5b':v>-.35?'#f2b92e':'#e0533a'};
+for(const id of['all','only']){const N=60,M=38,q=20;let s='';for(let r=0;r<M;r++)for(let c=0;c<N;c++){const x=(c+.5)*q,y=(r+.5)*q,f=id==='all'||hit(x,y);s+=`<circle cx="${x}" cy="${y}" r="${f?8:3}" fill="${f?heat(x,y):'#c9c9d2'}"/>`}$(id).setAttribute('viewBox','0 0 1200 760');$(id).innerHTML=s;(id==='only'?F.map(f=>f.p):[river,road,...HS]).forEach(q=>el($(id),'path',{d:D(q),fill:'none',stroke:'#1b1b1f','stroke-width':id==='only'?3:5}))}
+// small pictures
+const small=(id,v)=>{const g=$(id);g.setAttribute('viewBox',v.join(' '));el(g,'use',{href:'#sc'});el(g,'rect',{x:v[0],y:v[1],width:v[2],height:v[3],fill:'#fff','fill-opacity':.35});return g};
+const four=['1,4','2,4','1,5','2,5'].map(k=>G[k]),vf=[118,536,372,235.6];
+{const g=small('melt',vf);const m=el(g,'mask',{id:'one',maskUnits:'userSpaceOnUse',x:0,y:0,width:1200,height:900});four.forEach(f=>el(m,'path',{d:f.d,fill:'#fff',stroke:'#fff','stroke-width':36,'stroke-linejoin':'round'}));const w=el(g,'g',{mask:'url(#one)'});el(w,'rect',{x:0,y:400,width:1200,height:500,fill:PINK,'fill-opacity':.3});pen(g,w)('rectangle',[60,480,500,400],{stroke:'none',fill:PINK,fillStyle:'hachure',hachureGap:9,fillWeight:3})}
+{const g=small('ring',vf),s=pen(g,g);four.forEach(f=>halo(f.d,g));four.forEach(f=>{hatch(f.d,g,s)})}
+const C=G['2,2'],vt=[206,232,312,197.6],sx=352;
+for(const id of['side','over']){const g=small(id,vt),s=pen(g,g),m=el(g,'g');hatch(C.d,m,s);
+ if(id==='side'){const k=el(g,'mask',{id:'gap',maskUnits:'userSpaceOnUse',x:0,y:0,width:1200,height:900});el(k,'rect',{width:1200,height:900,fill:'#fff'});el(k,'path',{d:`M${sx-14},230L${sx-26},285L${sx-9},312L${sx-31},345L${sx-12},372L${sx-20},430H${sx+16}L${sx+31},368L${sx+10},340L${sx+27},308L${sx+12},280L${sx+22},230Z`,fill:'#000'});m.textContent='';m.setAttribute('mask','url(#gap)');hatch(C.d,m,pen(g,m));[...g.children].filter(n=>n.tagName==='g'&&n!==m).forEach(n=>n.remove());pen(g,g)('line',[sx,200,sx,460],{strokeWidth:3.5,roughness:.4})}
+ else{el(g,'rect',{x:sx-16,y:200,width:32,height:260,fill:'#ffd53d','fill-opacity':.6});for(const x of[sx-16,sx+16])pen(g,g)('line',[x,200,x,460],{strokeWidth:3,roughness:.4})}}
+{const g=$('zones');g.setAttribute('viewBox','0 0 1200 760');el(g,'use',{href:'#sc'});const s=pen(g,g);for(const[x,y,w,h,t,c]of[[22,76,686,662,'farm land',PINK],[772,72,330,160,'living area',RING],[772,304,406,434,'farm land',PINK]]){el(g,'rect',{x,y,width:w,height:h,fill:c,'fill-opacity':.18});s('rectangle',[x,y,w,h],{stroke:c,strokeWidth:5,roughness:.6});label(g,x,y+2,t,40,c)}}
+{const v=[768,92,400,253.3],g=small('close',v),s=pen(g,g);for(const k of['5,2','6,2'])hatch(G[k].d,g,s);HS.slice(3).forEach(q=>el(g,'path',{d:D(q),fill:RING,'fill-opacity':.4,stroke:RING,'stroke-width':3,'vector-effect':'non-scaling-stroke'}));for(const k of['5,2','6,2']){const q=G[k].m[0];label(g,q[0]+14,q[1]+46,'field',20)}for(const q of[HS[4],HS[7]])label(g,q[0][0]-2,q[0][1]+1,'house',13,RING)}
+}</script></body></html>
