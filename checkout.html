@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A self-checkout that sees</title>
-<meta name="claude:search" content="A portfolio page that explains a computer vision project with hand-drawn doodles. The visitor steps through a drawn self-checkout: a product lands on the scale, two models find every item, one item is cut out and turned, then matched with known products on a map. Bright yellow, marker-style lettering, interactive explainer.">
+<meta name="claude:search" content="A portfolio page that explains a computer vision project with hand-drawn doodles. The visitor steps through a drawn self-checkout: a product lands on the scale, two models find every item: shapes first, then boxes, one item is cut out and turned, then matched with known products on a map. Bright yellow, marker-style lettering, interactive explainer.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17102c);--ink:light-dark(#1b1b1f,#f6f1ff);--sun:light-dark(#ffd53d,#33235f);--mint:light-dark(#bdf0df,#173f45);--soft:light-dark(#4a4650,#cdc3e6)}
@@ -34,6 +34,7 @@ h3{font-size:27px;font-weight:800;line-height:1.15;margin:36px 0 0}
 @media(max-width:700px){.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.six g{transition:none}}
 @keyframes in{from{opacity:0}}.in2{animation:in .5s}
+#walk #steps{grid-auto-columns:auto}@media (min-width:960px) and (max-width:1099px){#walk #steps button{font-size:13.5px}}@media (max-width:419px){#walk #steps{gap:2px}#walk #steps button{font-size:11.5px;max-width:4.8em}}@media (max-width:379px){#walk #steps button{font-size:11px}}@media (max-width:359px){#walk #steps{gap:1px;padding:0 4px 5px}#walk #steps button{font-size:10px}}  /* Detection and Segmentation are long labels: each column takes its label width, and a label may break at its soft hyphen */
 </style>
 <link rel="stylesheet" href="site.css"></head><body>
 <header class="band sun" style="padding-bottom:0"><div class="in"><div><b>Vlad Katsman</b> &nbsp;Computer vision projects, in doodles</div>
@@ -49,11 +50,11 @@ h3{font-size:27px;font-weight:800;line-height:1.15;margin:36px 0 0}
 <p class="note">Please note: this story is simplified. The details are not exact, and they do not represent the real or final product, algorithm or solution.</p>
 </div></section>
 <section class="band"><div class="in"><h2>Two models, so almost nothing is missed</h2>
-<p>In a checkout, a missed product is a product that nobody pays for. So the main goal was to find every item, even one that is partly covered.</p>
-<p>A detector is careful: what it finds is right, but it can miss an item. A segmentation model marks almost everything. We compared the two, and when only the second one saw an item, we used its cut-out.</p>
-<div class="pair three"><figure><svg id="det" class="paper" role="img" aria-label="Five products on a scale, four of them in boxes"></svg><figcaption><b>1. Detector: 4 of 5</b>Every box is right, but the tea is missed</figcaption></figure>
-<figure><svg id="seg" class="paper" role="img" aria-label="Five products on a scale, the shape of each one is marked"></svg><figcaption><b>2. Segmentation: 5 of 5</b>It marks the shape of every item</figcaption></figure>
-<figure><svg id="both" class="paper" role="img" aria-label="Four products in boxes and the tea marked by its shape"></svg><figcaption><b>3. Together: nothing is missed</b>Four boxes, and the tea from the second model</figcaption></figure></div></div></section>
+<p>A missed product is not lost: the scale checks the total weight, and the shopper can still scan a missing item by hand. But every miss causes many problems at the weight check. So the main goal was to find every item, even one that is partly covered.</p>
+<p>A segmentation model marks almost everything, but items that touch become one shape. A detector is careful: what it finds is right, but it can miss an item. Its boxes split the shapes into items. When a part of a shape had no box, it was an item that only the segmentation saw, and we used its cut-out.</p>
+<div class="pair three"><figure><svg id="seg" class="paper" role="img" aria-label="Five products on a scale in three marked shapes: the chocolate and the soda form one shape, the tea and the pasta form another"></svg><figcaption><b>1. Segmentation: 3 shapes</b>It finds every item, but items that touch become one shape</figcaption></figure>
+<figure><svg id="det" class="paper" role="img" aria-label="Five products on a scale, four of them in boxes"></svg><figcaption><b>2. Detector: 4 of 5</b>Every box is right, but the tea has no box</figcaption></figure>
+<figure><svg id="both" class="paper" role="img" aria-label="Four products in boxes, and the tea marked by its shape"></svg><figcaption><b>3. Together: nothing is missed</b>The boxes split the shapes into items. The part with no box is the tea</figcaption></figure></div></div></section>
 <section class="band mint"><div class="in"><h2>Zoom and align, again</h2>
 <p>This is the same idea as in <a href="hair.html">the hair project</a>. People put products on a scale in every direction. So each item is cut out and turned until its long side is horizontal. Then the same product looks the same every time, and it is much easier to compare.</p>
 <div id="poses" class="six"></div><button id="mix">Align them</button></div></section>
@@ -68,107 +69,9 @@ h3{font-size:27px;font-weight:800;line-height:1.15;margin:36px 0 0}
 <figure><svg id="now" class="paper" viewBox="0 0 600 340" role="img" aria-label="A camera looks at a scale with a few products"></svg><figcaption><b>Our idea: a camera over the self-checkout</b>Every product gets its own turn</figcaption></figure></div></div></section>
 <section class="band sun"><div class="in"><h2>How far did it go?</h2>
 <p>It ran as a proof of concept in two stores in Israel, up to the point where the shopper gets the result. The last steps, correcting the list and paying, were planned but not built.</p>
-<p><a href="hair.html">Next project: change the hair color, and nothing else</a></p></div></section>
+<p><a href="index.html">Back to the main page: all projects</a></p></div></section>
 </main>
 <footer class="band"><div class="in"><small>Every picture here is a doodle that shows the idea. There are no company images, data or real model results. The products and weights are made up.</small></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
 <script src="walk.js"></script>
-<script>{
-const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',INK='var(--ink)',MARK='var(--mark)',SHAPED='var(--mark2)';
-const el=(p,t,a={})=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
-let seed=5;const pen=(svg,g)=>{const r=rough.svg(svg);return(m,args,o={})=>{const n=r[m](...args,{stroke:INK,strokeWidth:2.4,roughness:1.1,bowing:1,fillStyle:'solid',seed:seed++,preserveVertices:true,...o});n.querySelectorAll('path').forEach(p=>p.setAttribute('vector-effect','non-scaling-stroke'));g.append(n);return n}};
-let rs=9;const rnd=()=>{rs=(rs*16807)%2147483647;return rs/2147483647};
-const word=(g,x,y,t,f,c='#fff')=>{const n=el(g,'text',{x,y,'text-anchor':'middle','font-size':f,'font-weight':800,fill:c});n.textContent=t;return n};
-const label=(g,x,y,t,f,c=MARK)=>{const q=el(g,'g');el(q,'rect',{x,y:y-f*1.5,width:t.length*f*.6+f*.8,height:f*1.5,fill:c,rx:f*.2});el(q,'text',{x:x+f*.4,y:y-f*.42,'font-size':f,'font-weight':800,fill:'#fff'}).textContent=t;return q};
-// products, drawn with the long side horizontal
-const SZ={milk:[242,116],pasta:[270,100],soda:[170,90],tea:[190,124],choco:[220,96],dark:[220,96],nuts:[220,96]};
-const bar=(d,g,c,t)=>{d('rectangle',[-110,-48,220,96],{fill:'#7b4a2c'});d('rectangle',[-110,20,220,28],{fill:c,strokeWidth:1.6});for(const x of[-98,98])d('line',[x,-46,x,46],{strokeWidth:1.4});word(g,0,8,'Choco',40);word(g,0,42,t,21,'var(--ink)')};
-const DRAW={milk(d,g){d('rectangle',[-121,-58,196,116],{fill:'#fff'});d('path',['M75,-58L121,-32L121,32L75,58Z'],{fill:'#bfe0ff'});d('path',['M-121,24Q-90,6 -60,24T0,24T75,22L75,58L-121,58Z'],{fill:'#4a90e8'});word(g,-24,8,'Milk',46,'var(--ink)')},
-pasta(d,g){d('rectangle',[-135,-50,270,100],{fill:'#f6b73c'});d('rectangle',[-6,-34,124,68],{fill:'#fff3cf'});for(const y of[-22,-10,2,14,26])d('line',[0,y,112,y],{stroke:'#d99a1c'});word(g,-70,13,'Pasta',36,'var(--ink)')},
-soda(d,g){d('rectangle',[-76,-45,152,90],{fill:'#e8453c'});d('ellipse',[-76,0,18,88],{fill:'#cfd3da'});d('ellipse',[76,0,18,88],{fill:'#cfd3da'});d('path',['M-60,22Q-20,2 14,22T64,20'],{stroke:'#fff',strokeWidth:4});word(g,0,8,'Soda',40)},
-tea(d,g){d('rectangle',[-95,-62,190,124],{fill:'#4fae6a'});d('path',['M28,16C34,-26 66,-34 78,-34C80,-4 62,20 28,16ZM28,16L64,-20'],{fill:'#bff0c6'});word(g,-34,16,'Tea',46)},
-choco(d,g){bar(d,g,'#ffd53d','milk')},dark(d,g){bar(d,g,'#f2a58c','dark')},nuts(d,g){bar(d,g,'#9fe0b0','nuts')}};
-const prod=(svg,p,k,t='')=>{const g=el(p,'g',{transform:t});DRAW[k](pen(svg,g),g);return g};
-// what the camera sees
-const ITEMS=[['tea',640,382,64,1.45],['milk',352,220,-12,1.5],['pasta',848,206,8,1.45],['soda',908,532,-38,1.5],['choco',402,552,33,1.5]],TF=v=>`translate(${v[1]},${v[2]}) rotate(${v[3]}) scale(${v[4]})`;
-const plate=(svg,g)=>{const d=pen(svg,g);el(g,'rect',{x:0,y:0,width:1200,height:760,fill:'#b9d3ea'});d('path',['M170,40L1030,40Q1070,40 1070,80L1070,680Q1070,720 1030,720L170,720Q130,720 130,680L130,80Q130,40 170,40Z'],{fill:'#f3f5f8'})};
-// what the two models find: straight boxes (detector) and exact shapes (segmentation), both with a white edge so they stay clear on every product
-const line=(g,t,a,c,w=5)=>{for(const[s,k]of[['#fff',w+5],[c,w]])el(g,t,{...a,fill:'none',stroke:s,'stroke-width':k,'stroke-linejoin':'round','vector-effect':'non-scaling-stroke'})};
-const boxes=g=>ITEMS.slice(1).forEach(([k,x,y,r,s])=>{const a=r*Math.PI/180,[w,h]=SZ[k],c=Math.abs(Math.cos(a)),n=Math.abs(Math.sin(a)),W=(w*c+h*n)*s+16,H=(w*n+h*c)*s+16;line(g,'rect',{x:x-W/2,y:y-H/2,width:W,height:H,rx:6},MARK)});
-const SHAPE={milk:'M-121,-58H75L121,-32V32L75,58H-121Z',pasta:'M-135,-50H135V50H-135Z',soda:'M-76,-45H76A9,45 0 0 1 76,45H-76A9,45 0 0 1 -76,-45Z',tea:'M-95,-62H95V62H-95Z',choco:'M-110,-48H110V48H-110Z'};
-let mn=0;const shapes=(g,only)=>{const id=++mn,top=[ITEMS[1],ITEMS[2]],P=v=>({d:SHAPE[v[0]],transform:TF(v)}),m=el(g,'mask',{id:'m'+id,maskUnits:'userSpaceOnUse',x:0,y:0,width:1200,height:760});el(m,'rect',{width:1200,height:760,fill:'#fff'});for(const v of top)el(m,'path',{...P(v),fill:'#000'});el(el(g,'clipPath',{id:'c'+id}),'path',P(ITEMS[0]));
- const tea=el(g,'g',{mask:`url(#m${id})`});el(tea,'path',{...P(ITEMS[0]),fill:SHAPED,'fill-opacity':.3});line(tea,'path',P(ITEMS[0]),SHAPED);const edge=el(g,'g',{'clip-path':`url(#c${id})`});for(const v of top)line(edge,'path',P(v),SHAPED);
- if(!only)ITEMS.slice(1).forEach(v=>{el(g,'path',{...P(v),fill:SHAPED,'fill-opacity':.3});line(g,'path',P(v),SHAPED)})};
-// both together: the boxes stop at the tea, so its shape stays clean
-const both=g=>{const id='b'+ ++mn,m=el(g,'mask',{id,maskUnits:'userSpaceOnUse',x:0,y:0,width:1200,height:760});el(m,'rect',{width:1200,height:760,fill:'#fff'});for(const n of[0,1,2])el(m,'path',{d:SHAPE[ITEMS[n][0]],transform:TF(ITEMS[n]),fill:n?'#fff':'#000'});boxes(el(g,'g',{mask:`url(#${id})`}));shapes(g,true)};
-const pill=(g,x,y,t,f,c)=>{const w=t.length*f*.56+f*1.1,q=el(g,'g');el(q,'rect',{x:x-w/2,y:y-f*.75,width:w,height:f*1.5,rx:f*.75,fill:c,stroke:'#fff','stroke-width':3,'vector-effect':'non-scaling-stroke'});word(q,x,y+f*.34,t,f)};
-// the station
-const st=$('stage'),wrap=el(st,'g'),sc=el(wrap,'g'),p=pen(st,sc);
-const shelf=el(sc,'g',{opacity:.45}),sp=pen(st,shelf);for(const y of[190,350,510]){sp('line',[20,y,1180,y],{strokeWidth:3});for(let x=30;x<1150;){const w=26+rnd()*44,h=50+rnd()*62;sp('rectangle',[x,y-h,w,h],{fill:['#ffb3cf','#ffe08a','#b9e6ff','#c7f0cf','#e0ccff'][Math.floor(rnd()*5)],strokeWidth:1.5});x+=w+6+rnd()*16}}
-el(sc,'rect',{x:395,y:60,width:350,height:480,fill:'#fff','fill-opacity':.75});
-const cone=el(sc,'path',{d:'M556,196L402,536L718,536Z',fill:'#ffd53d','fill-opacity':.3});
-p('path',['M716,534L716,150Q716,140 706,140L556,140'],{strokeWidth:9,roughness:.6});p('rectangle',[522,130,70,44],{fill:'#3b3b46'});p('circle',[557,180,28],{fill:'#8fd3f5'});const led=p('circle',[579,143,9],{fill:'#e8453c',roughness:.3});
-p('rectangle',[330,580,850,200],{fill:'#8fd0ea'});p('line',[330,612,1180,612]);
-p('rectangle',[440,552,240,28],{fill:'#cfd3da'});p('rectangle',[392,536,336,17],{fill:'#f3f5f8'});p('rectangle',[478,626,164,58],{fill:'var(--ink)'});const kg=word(sc,560,668,'2.080 kg',32,'#8dffb0');
-for(const[k,x,w,r]of[['pasta',574,.7,-90],['tea',560,.6,-90],['milk',622,.62,-90],['soda',684,.52,-90]])prod(st,sc,k,`translate(${x},${536-SZ[k][0]*w/2}) rotate(${r}) scale(${w})`);
-p('rectangle',[906,394,44,186],{fill:'#cfd3da'});p('path',['M726,150Q726,136 740,136L1120,136Q1134,136 1134,150L1134,392Q1134,405 1120,405L740,405Q726,405 726,392Z'],{fill:'#3b3b46'});
-const X0=740,Y0=150,K=380/1200,scr=el(sc,'g',{transform:`translate(${X0},${Y0}) scale(${K})`}),cam=el(scr,'g');plate(st,cam);ITEMS.forEach(v=>prod(st,cam,v[0],TF(v)));
-// shopper
-p('path',['M40,780C40,560 70,452 180,446C292,450 322,560 322,780Z'],{fill:'#ff8a66'});
-{const g=el(sc,'g',{transform:'translate(180,318) scale(1.06)'}),d=pen(st,g),l=(q,o)=>d('path',[q],o),HC={fill:'#7b4a2c'};l('M-20,-92C-90,-95 -108,-30 -98,20C-92,60 -120,90 -104,130C-80,150 -50,140 -40,112L40,112C50,140 84,150 106,128C118,92 92,60 98,18C108,-34 84,-98 14,-94C2,-100 -10,-98 -20,-92Z',HC);l('M-18,58L-20,128L20,128L18,58Z',{fill:'#f3c3a2'});l('M-51,-10C-53,40 -30,76 0,79C30,76 53,40 51,-10C48,-60 -48,-60 -51,-10Z',{fill:'#f9d2b4'});for(const x of[-21,21])d('circle',[x,14,33],{roughness:.9}),d('circle',[x+5,17,7],{fill:INK,roughness:.6}),l(`M${x-13},-12Q${x},-20 ${x+13},-12`);l('M-5,12Q0,7 5,12');l('M3,24Q10,36 0,37');l('M-17,51Q0,65 18,50');l('M-58,18C-68,-40 -42,-84 6,-86C54,-84 68,-40 59,18C54,-12 42,-32 18,-46C-4,-26 -44,-20 -58,18Z',HC)}
-const drop=el(sc,'g');prod(st,drop,'choco','translate(466,506) scale(.55)');const arm=el(sc,'g');{const a=pen(st,arm);a('path',['M248,500C300,470 350,452 396,446L404,482C360,490 316,520 282,566Z'],{fill:'#ff7a59'});a('path',['M396,446C414,440 440,446 446,458C440,470 420,486 402,484Z'],{fill:'#f9d2b4'})}
-// list on the screen
-const list=el(scr,'g');{el(list,'rect',{width:1200,height:760,fill:'#fff'});word(list,600,96,'Your products',62,'var(--ink)')}
-const rows=['Tea','Milk','Pasta','Soda','Choco milk'].map((t,i)=>{const g=el(list,'g'),y=160+i*86,v=ITEMS[i];prod(st,g,v[0],`translate(210,${y}) scale(.62)`);const n=word(g,380,y+18,t,52,'var(--ink)');n.setAttribute('text-anchor','start');pen(st,g)('path',[`M1010,${y}L1036,${y+26}L1084,${y-30}`],{stroke:'#0a8a56',strokeWidth:6});return g});
-const plan=el(scr,'g');{el(plan,'rect',{x:0,y:636,width:1200,height:124,fill:'#fff'});word(plan,560,606,'All products: 2.180 kg = scale',42,'var(--ink)');pen(st,plan)('path',['M1010,594L1036,620L1084,564'],{stroke:'#0a8a56',strokeWidth:6});[['Fix the list',40],['Ask for help',425],['Pay',810]].forEach(([t,x])=>{el(plan,'rect',{x,y:650,width:350,height:88,rx:18,fill:'#fff',stroke:MARK,'stroke-width':3,'stroke-dasharray':'9 7','vector-effect':'non-scaling-stroke'});word(plan,x+175,711,t,46,MARK)})}
-// step 2: find
-const find=el(scr,'g'),[f1,f2,f3]=[1,2,3].map(()=>el(find,'g'));
-boxes(f1);pill(f1,600,46,'Detector: 4 of 5',50,MARK);pill(f1,668,468,'missed',42,INK);
-shapes(f2);pill(f2,600,46,'Segmentation: 5 of 5',50,SHAPED);
-both(f3);pill(f3,345,46,'Detector: 4',50,MARK);el(f3,'circle',{cx:562,cy:46,r:27,fill:'#fff'});word(f3,562,64,'+',54,INK);pill(f3,840,46,'Segmentation: 1',50,SHAPED);
-// step 3: cut out and turn
-const C=ITEMS[4],RX=X0+C[1]*K,RY=Y0+C[2]*K,cut=el(scr,'g');el(cut,'rect',{x:-400,y:-300,width:2000,height:1500,fill:'#fff','fill-opacity':.93});prod(st,cut,'choco',TF(C));{const g=el(cut,'g',{transform:TF(C)});el(g,'rect',{x:-115,y:-53,width:230,height:106,rx:12,fill:'none',stroke:SHAPED,'stroke-width':4,'stroke-dasharray':'11 8','vector-effect':'non-scaling-stroke'});el(g,'line',{x1:-150,x2:150,y1:0,y2:0,stroke:MARK,'stroke-width':4,'vector-effect':'non-scaling-stroke'});for(const x of[-150,150])el(g,'circle',{cx:x,cy:0,r:6,fill:MARK})}
-const level=el(st,'line',{x1:RX-110,x2:RX+110,y1:RY,y2:RY,stroke:INK,'stroke-width':3,'stroke-dasharray':'9 8','vector-effect':'non-scaling-stroke'});
-// step 4: the map of products
-const map=el(st,'g',{class:'in2'}),mp=pen(st,map);el(map,'rect',{width:1200,height:760,fill:'#fff'});
-word(map,200,60,'New item',34,'var(--ink)');prod(st,map,'choco','translate(200,150) scale(1.15)');label(map,112,282,'scale: +100 g',27,'var(--ink)');
-mp('path',['M420,40Q800,14 1160,40Q1182,240 1162,478Q800,496 424,478Q404,240 420,40Z'],{fill:'#f3f0ff',strokeWidth:2});
-const near=[];for(const[k,x,y,c]of[['milk',520,160,'#4a90e8'],['tea',525,395,'#4fae6a'],['choco',758,300,'#7b4a2c'],['dark',880,165,'#7b4a2c'],['nuts',915,410,'#7b4a2c'],['pasta',1070,150,'#e09a12'],['soda',1086,370,'#e8453c']]){for(let i=0;i<9;i++){const a=rnd()*6.28,r=22+rnd()*48,q=[x+Math.cos(a)*r,y+Math.sin(a)*r*.8];el(map,'circle',{cx:q[0],cy:q[1],r:9,fill:c,'fill-opacity':.75});if(k==='choco')near.push(q)}el(map,'circle',{cx:x,cy:y,r:11,fill:'#fff',stroke:c,'stroke-width':5});prod(st,map,k,`translate(${x},${y-84}) scale(.46)`)}
-const rays=el(map,'g');near.forEach(q=>el(rays,'line',{x1:738,y1:318,x2:q[0],y2:q[1],stroke:MARK,'stroke-width':3,'vector-effect':'non-scaling-stroke'}));
-const dot=el(map,'circle',{r:15,fill:MARK,stroke:'#fff','stroke-width':4}),cards=el(map,'g');
-[['choco',60,.94,'100 g',1],['dark',435,.8,'85 g',0],['nuts',810,.74,'120 g',0]].forEach(([k,x,v,w,ok])=>{const g=el(cards,'g'),d=pen(st,g);d('rectangle',[x,516,335,222],{fill:ok?'#fff0b8':'#fff',strokeWidth:ok?4:2});prod(st,g,k,`translate(${x+108},576) scale(.72)`);el(g,'rect',{x:x+22,y:640,width:290,height:22,rx:8,fill:'#e4e4ea'});el(g,'rect',{x:x+22,y:640,width:290*v,height:22,rx:8,fill:MARK});const a=word(g,x+22,711,'weight '+w,30,'var(--ink)');a.setAttribute('text-anchor','start');d('path',[ok?`M${x+248},698L${x+264},716L${x+298},676`:`M${x+256},680L${x+290},714M${x+290},680L${x+256},714`],{stroke:ok?'#0a8a56':'#c22',strokeWidth:6})});
-// steps
-const full=[0,0,1200,760,0],cv=[X0,Y0,380,240.7,0],w3=[RX-84,RY-53.2,168,106.4,0],mid=[690,118,480,304,0];
-const S=[['Scale','Put a product on the scale','The weight jumps and then stands still. That is the signal: the camera above takes a few pictures.',full],
-['Find','Find every item','First, a detector draws boxes. What it finds is right, but it can miss an item, like the tea here. Then a segmentation model marks the exact shape of every item it sees. If only the second model finds an item, it is added.',cv,find],
-['Align','Cut it out and turn it','Each item is cut out and turned until its long side is horizontal. Now the same product always lies the same way.',[...w3.slice(0,4),-C[3]],cut],
-['Match','Compare it with known products','On this map, similar products are close to each other. The nearest ones are the candidates, and the weight helps to choose between them.',full,map],
-['Repeat','Next product, same steps','Each new picture is matched with the one before, so no product is counted twice. The list grows with every product.',[385,104,790,500.3,0],list],
-['Pay','Check the list and pay','When nothing new comes for a few seconds, the shopper gets the list. The scale checks it: the weights of all products must add up to the total. The dashed buttons were planned, but not built.',mid,list]];
-S.more=[500,2000,500,500,500,500];  // V.K.: Find +2 s, every other step +0.5 s
-let i=0,cur=[...full],raf,raf2;const still=matchMedia('(prefers-reduced-motion:reduce)'),put=()=>{st.setAttribute('viewBox',cur.slice(0,4).join(' '));wrap.setAttribute('transform',`rotate(${cur[4]} ${RX} ${RY})`)};
-const fly=(to,wait=0,dur=900)=>{cancelAnimationFrame(raf);const a=[...cur],t0=performance.now()+(still.matches?0:wait),D=still.matches?1:dur;const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/D)),e=k<.5?4*k**3:1-((2-2*k)**3)/2,w=a[2]*(to[2]/a[2])**e,q=a[2]===to[2]?e:(w-a[2])/(to[2]-a[2]);cur=[a[0]+(to[0]-a[0])*q,a[1]+(to[1]-a[1])*q,w,a[3]+(to[3]-a[3])*q,a[4]+(to[4]-a[4])*e];put();if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
-const play=(ms,fn,wait=950)=>{cancelAnimationFrame(raf2);fn(0);const t0=performance.now()+wait;const f=t=>{const k=still.matches?1:Math.min(1,Math.max(0,(t-t0)/ms));fn(k);if(k<1)raf2=requestAnimationFrame(f)};raf2=requestAnimationFrame(f)};
-const vis=(n,on)=>{n.style.display=on?'':'none'};
-const weigh=k=>{const d=Math.min(1,k/.18),u=Math.max(0,(k-.18)/.5);drop.setAttribute('transform',`translate(${-8*(1-d)},${-62*(1-d)})`);arm.setAttribute('transform',u>0?`translate(${-70*Math.min(1,u*2)},0)`:'');const w=k<.18?2.08:2.18+.35*Math.exp(-6*u)*Math.cos(26*u)*(u<1?1:0);kg.textContent=(k>=.68?2.18:w).toFixed(3)+' kg';kg.setAttribute('fill',k>=.68?'#8dffb0':'#ffd53d');const fl=k>.7&&k<1&&Math.floor((k-.7)/.05)%2===0;cone.setAttribute('fill-opacity',fl?.85:.3);led.style.opacity=k>=.68?1:.25};
-const search=k=>{const a=Math.min(1,k/.5),e=a*a*(3-2*a);dot.setAttribute('cx',200+(738-200)*e);dot.setAttribute('cy',150+(318-150)*e-60*Math.sin(Math.PI*e));vis(rays,k>.55);[...cards.children].forEach((c,n)=>vis(c,k>.66+n*.12))};
-$('steps').innerHTML=S.map((s,n)=>`<button id="s${n}">${s[0]}</button>`).join('');
-const text=n=>{const s=S[n];$('say').innerHTML=`<h3>${s[1]}</h3><p>${s[2]}</p>`;S.forEach((_,k)=>$('s'+k).setAttribute('aria-pressed',k===n));$('count').textContent=`Step ${n+1} of ${S.length}`};
-const show=(n,move=true)=>{i=n;cancelAnimationFrame(raf2);const s=S[n];text(n);for(const g of[find,cut,map,list])vis(g,g===s[4]);vis(plan,n===5);vis(level,n===2);
-weigh(1);const a=gap(S,n),w0=move?700:500;if(n===0)play(a-w0,weigh,w0);if(n===1)play(a-250,k=>{vis(f1,k<.5);vis(f2,k>=.5&&k<1);vis(f3,k>=1)},250);if(n===3)play(a-250,search,250);if(n===4)play(a-300,k=>{weigh(Math.min(1,Math.max(0,(k-.4)/.5)));rows.forEach((r,q)=>vis(r,q<4?k*10>=q+.4:k>.92))},300);if(n===5)rows.forEach(r=>vis(r,1));
-if(n===3||S[i]===s&&cur[4]&&n!==2){cur=[...s[3]]}if(move)n===2?(cur=cur[2]>700?[...cv]:cur,fly([...w3],0,(a-400)/2),setTimeout(()=>i===2&&fly(s[3],0,(a-400)/2),still.matches?30:(a-400)/2+400)):fly(s[3],0,n===5?a:900);else put()};
-S.forEach((_,k)=>$('s'+k).onclick=()=>show(k));show(0,false);walk({S,text,show,step:()=>i});
-// two models
-for(const[id,f]of[['det',g=>boxes(g)],['seg',g=>shapes(g)],['both',both]]){const g=$(id);g.setAttribute('viewBox','60 0 1080 760');const q=el(g,'g');plate(g,q);ITEMS.forEach(v=>prod(g,q,v[0],TF(v)));f(q)}
-// align
-const six=[['milk',-38,10,-8,.8],['soda',64,-14,10,.95],['choco',33,8,14,.8],['pasta',-71,-6,0,.72],['tea',118,12,-6,.85],['nuts',-147,0,8,.85]].map(([k,...v])=>{const g=el($('poses'),'svg',{class:'paper',viewBox:'-150 -130 300 260',role:'img','aria-label':k}),q=el(g,'g');prod(g,q,k);el(g,'line',{x1:-150,x2:150,y1:72,y2:72,stroke:MARK,'stroke-width':3,'stroke-dasharray':'8 7','vector-effect':'non-scaling-stroke'});return[q,v]});
-let neat=false;const tidy=on=>{neat=on;six.forEach(([q,[a,x,y,z]])=>q.style.transform=on?'translate(0px,0px) rotate(0deg) scale(1)':`translate(${x}px,${y}px) rotate(${a}deg) scale(${z})`);$('mix').textContent=on?'Mix them up':'Align them'};tidy(false);$('mix').onclick=()=>tidy(!neat);
-const seen=new IntersectionObserver(e=>{if(e.some(q=>q.isIntersecting)){seen.disconnect();setTimeout(()=>tidy(true),900)}},{threshold:.9});seen.observe($('poses'));
-// five scans
-[[0,1],[58,.9],[-35,.95],[180,1],[-82,.9]].forEach(([a,z],n)=>{const g=el($('scans'),'svg',{class:'paper',viewBox:'-150 -130 300 260',role:'img','aria-label':'Scan '+(n+1)});prod(g,g,'tea',`rotate(${a}) scale(${z})`);for(const[x,y,u,v]of[[-136,-116,1,1],[136,-116,-1,1],[-136,116,1,-1],[136,116,-1,-1]])el(g,'path',{d:`M${x+30*u},${y}H${x}V${y+30*v}`,fill:'none',stroke:MARK,'stroke-width':5,'vector-effect':'non-scaling-stroke'});word(g,-112,-84,n+1,36,MARK)});
-{const g=el($('scans'),'svg',{class:'paper',viewBox:'-150 -130 300 260',role:'img','aria-label':'Five new dots in the database'});el(g,'rect',{x:-150,y:-130,width:300,height:260,fill:'#f3f0ff'});for(const[x,y,c]of[[-92,-70,'#4a90e8'],[92,-74,'#e09a12'],[98,10,'#e8453c']])for(let n=0;n<6;n++)el(g,'circle',{cx:x+(rnd()-.5)*62,cy:y+(rnd()-.5)*56,r:7,fill:c,'fill-opacity':.5});for(const[x,y]of[[-60,22],[-34,0],[-22,36],[-52,54],[-4,14]])el(g,'circle',{cx:x,cy:y,r:10,fill:'#4fae6a',stroke:'var(--ink)','stroke-width':2.5});word(g,4,112,'in the database',27,'var(--ink)')}
-// before and after
-const eye=(d,x)=>{d('line',[x,0,x,28],{strokeWidth:6});d('rectangle',[x-32,28,64,38],{fill:'#3b3b46'});d('circle',[x,74,24],{fill:'#8fd3f5'})};
-{const g=$('was'),d=pen(g,g);el(g,'path',{d:'M300,84L90,330H510Z',fill:'#ffd53d','fill-opacity':.4});eye(d,300);d('line',[20,326,580,326],{strokeWidth:4});const b=['M120,322C104,240 130,170 176,160C226,168 250,240 240,322Z','M352,322C340,230 366,164 420,158C470,166 496,240 480,322Z'];for(const[k,x,y,a,z]of[['pasta',300,188,-64,.62],['milk',262,214,-100,.6],['soda',348,206,-80,.6],['tea',300,262,12,.8]])prod(g,g,k,`translate(${x},${y}) rotate(${a}) scale(${z})`);const e=pen(g,g);e('path',[b[0]],{fill:'#e9edf2'});e('path',[b[1]],{fill:'#ffc9dd'});e('path',['M150,162C150,120 204,120 204,162M392,160C392,118 448,118 448,160'],{strokeWidth:4});e('path',['M236,322C230,262 262,232 300,230C342,232 366,266 358,322Z'],{fill:'#d7f0c8'})}
-{const g=$('now'),d=pen(g,g);el(g,'path',{d:'M300,84L120,296H480Z',fill:'#ffd53d','fill-opacity':.4});eye(d,300);d('rectangle',[170,312,260,26],{fill:'#cfd3da'});d('rectangle',[110,294,380,18],{fill:'#f3f5f8'});prod(g,g,'milk','translate(200,219) rotate(-90) scale(.62)');prod(g,g,'soda','translate(290,243) rotate(-90) scale(.6)');prod(g,g,'choco','translate(404,265) scale(.6)')}
-}</script></body></html>
+<script src="site.js"></script><script src="checkout.js"></script></body></html>
