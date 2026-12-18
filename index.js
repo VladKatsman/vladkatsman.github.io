@@ -1,4 +1,4 @@
-// Home page: the three drawn project cards. Needs rough.js and site.js and portrait.js.
+// Home page: the four drawn project cards. Needs rough.js and site.js and portrait.js.
 {
   let seed = 11;
   const pen = (svg, g = svg) => {
@@ -255,6 +255,194 @@
       stroke: 'var(--mark)',
       strokeWidth: 4.5,
       roughness: .5
+    })
+  }
+  seed = 140; // the Syte card has its own hand-drawn lines
+  {
+    const s = $('style'),
+      d = pen(s),
+      add = (p, t, a) => {
+        const n = document.createElementNS(NS, t);
+        for (const k in a) n.setAttribute(k, a[k]);
+        p.append(n);
+        return n
+      },
+      word = (x, y, t, f, c) => {
+        const n = add(s, 'text', {
+          x,
+          y,
+          'text-anchor': 'middle',
+          style: `font:800 ${f}px "Shantell Sans"`,
+          fill: c
+        });
+        n.textContent = t
+      };
+    let uid = 0;
+    // a shirt in the Syte page's units: x = 0 is its middle, y 280 is its middle; checks clipped to the shirt
+    const shirt = (x, y, k, col, o = {}) => {
+      const g = add(s, 'g', {
+          transform: `translate(${x},${y}) scale(${k}) translate(0,-280)`
+        }),
+        p = pen(s, g),
+        w = 2.4 / k,
+        R = o.long ? 'L54,210Q70,260 76,310Q82,356 88,396L64,402Q60,358 58,312Q54,280 46,258' : 'L54,210L82,262L62,274L46,258',
+        L = o.long ? 'Q-54,280 -58,312Q-60,358 -64,402L-88,396Q-82,356 -76,310Q-70,260 -54,210' : 'L-62,274L-82,262L-54,210',
+        D = `M-16,200L16,200${R}L46,352Q0,364 -46,352L-46,258${L}Z`;
+      p('path', [D], {
+        fill: col,
+        stroke: 'none'
+      });
+      if (o.checks) {
+        const id = 'sty' + uid++,
+          c = add(g, 'clipPath', {
+            id
+          });
+        add(c, 'path', {
+          d: D
+        });
+        const q = add(g, 'g', {
+          'clip-path': `url(#${id})`
+        });
+        for (let v = 186; v < 420; v += 22) add(q, 'rect', {
+          x: -140,
+          y: v,
+          width: 280,
+          height: 7,
+          fill: '#fff',
+          opacity: .45
+        });
+        for (let v = -140; v < 140; v += 22) add(q, 'rect', {
+          x: v,
+          y: 180,
+          width: 7,
+          height: 240,
+          fill: '#fff',
+          opacity: .45
+        })
+      }
+      p('path', [D], {
+        strokeWidth: w
+      });
+      p('path', ['M-11,200L0,218L11,200Z'], {
+        fill: '#1f3f99',
+        stroke: 'none'
+      });
+      p('path', ['M0,218L0,356'], {
+        strokeWidth: w * .7,
+        roughness: .4
+      });
+      for (const v of [0, -1, 1]) {
+        if (!v) continue;
+        p('path', [`M0,218L${v*16},196L${v*32},204L${v*21},236Z`], {
+          fill: col,
+          strokeWidth: w
+        })
+      }
+      if (o.pocket) p('path', ['M-40,248L-14,248L-14,276Q-27,282 -40,276Z'], {
+        strokeWidth: w * .75
+      });
+      return g
+    };
+    // the hanger, then the big shirt
+    d('path', ['M170,98L170,80Q170,66 182,62Q194,56 190,44Q184,34 172,40'], {
+      strokeWidth: 3.2,
+      roughness: .6
+    });
+    shirt(170, 214, 1.4, '#3d6fe0', {
+      checks: 1,
+      pocket: 1
+    });
+    // the tags: violet labels with a line to their part of the shirt
+    for (const [t, y, x2, y2] of [
+        ['collar', 108, 198, 119],
+        ['short sleeves', 174, 262, 152],
+        ['checks', 240, 204, 256],
+        ['blue', 306, 142, 292]
+      ]) {
+      const f = 25,
+        w = t.length * f * .56 + f * 1.1,
+        x = 380;
+      add(s, 'line', {
+        x1: x - w / 2,
+        y1: y - f * .35,
+        x2,
+        y2,
+        stroke: 'var(--mark2)',
+        'stroke-width': 2.4
+      });
+      add(s, 'circle', {
+        cx: x2,
+        cy: y2,
+        r: 4.5,
+        fill: 'var(--mark2)',
+        stroke: '#fff',
+        'stroke-width': 2
+      });
+      add(s, 'rect', {
+        x: x - w / 2,
+        y: y - f * 1.1,
+        width: w,
+        height: f * 1.5,
+        rx: f * .3,
+        fill: 'var(--mark2)',
+        stroke: '#fff',
+        'stroke-width': 3
+      });
+      word(x, y, t, f, '#fff')
+    }
+    // the map of shirts: the three nearest ones are circled
+    d('rectangle', [494, 36, 152, 328], {
+      fill: '#f1ecff',
+      strokeWidth: 2.2
+    });
+    const Q = [568, 214];
+    for (const [x, y, c, o] of [
+        [614, 84, '#f4f4f0', {}],
+        [530, 80, '#d8423a', {
+          long: 1
+        }],
+        [614, 330, '#e8ba6a', {}],
+        [528, 334, '#f08fc0', {}],
+        [530, 156, '#3d6fe0', {
+          checks: 1,
+          long: 1
+        }],
+        [614, 210, '#3d6fe0', {
+          checks: 1
+        }],
+        [532, 268, '#6f9cf0', {
+          checks: 1,
+          pocket: 1
+        }]
+      ]) {
+      const near = o.checks;
+      if (near) {
+        add(s, 'line', {
+          x1: Q[0],
+          y1: Q[1],
+          x2: x,
+          y2: y,
+          stroke: 'var(--mark2)',
+          'stroke-width': 3
+        });
+        add(s, 'circle', {
+          cx: x,
+          cy: y,
+          r: 31,
+          fill: '#fff',
+          stroke: 'var(--mark2)',
+          'stroke-width': 3.5
+        })
+      }
+      shirt(x, y, .3, c, o)
+    }
+    add(s, 'circle', {
+      cx: Q[0],
+      cy: Q[1],
+      r: 7,
+      fill: 'var(--mark2)',
+      stroke: '#fff',
+      'stroke-width': 2.5
     })
   }
 }

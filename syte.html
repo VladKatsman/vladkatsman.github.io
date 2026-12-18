@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tag every detail, find a similar product</title>
+<meta name="claude:search" content="A portfolio page that explains a computer vision project for online stores with hand-drawn doodles. The visitor steps through a drawn store page: a detector finds a shirt, jeans and shoes, the shirt is cut out and turned upright, tags pop up, and the shirt lands on a map of similar products. A playground lets the visitor set the tags of a shirt, jeans, a dress, jewelry or a sofa and see the doodle change. Bright yellow, marker-style lettering.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17102c);--ink:light-dark(#1b1b1f,#f6f1ff);--sun:light-dark(#ffd53d,#33235f);--mint:light-dark(#bdf0df,#173f45);--soft:light-dark(#4a4650,#cdc3e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Shantell Sans","Comic Sans MS",cursive,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,44px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.sun{background:var(--sun)}.mint{background:var(--mint)}
+header .in{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between}
+header b{font-size:22px;font-weight:800}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:4px}
+nav{display:flex;flex-wrap:wrap;gap:0 20px}nav a{padding-block:10px}
+h1,h2{font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(28px,3.4vw,40px)}
+p{margin:12px 0 0;max-width:62ch}
+.hero{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.paper{background:#fff;border:3px solid var(--ink);border-radius:14px 18px 12px 20px/18px 12px 20px 14px;display:block;width:100%;color:var(--ink)}
+button{font:inherit;font-weight:600;font-size:16px;line-height:1.2;color:var(--ink);background:none;border:3px solid var(--ink);border-radius:12px 16px 11px 15px;min-height:46px;padding:6px 2px;cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--main);outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pair{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:24px}.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+figure{margin:0}figcaption{margin-top:10px}figcaption b{font-size:21px;display:block;line-height:1.2}
+.fact{font-weight:600;color:var(--soft);margin-top:10px}
+small{font-size:15px;color:var(--soft)}
+.lab{display:grid;gap:22px 36px;margin-top:24px;grid-template-columns:minmax(0,1fr)}
+#doll{max-width:430px;margin:auto}
+#kinds{display:flex;flex-wrap:wrap;gap:10px}#kinds button{padding:6px 20px;font-size:18px}
+#opts{display:grid}#opts>div{grid-area:1/1}#opts>div[hidden]{display:block;visibility:hidden}
+.row{margin-top:16px}.row b{display:block;font-size:17px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{padding:6px 14px;min-height:44px}
+.chips .sw{width:44px;padding:0;border-radius:50% 46% 52% 48%}.chips .sw[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+#dice{margin-top:20px;padding:6px 18px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-height:64px;align-content:flex-start}.tags span{background:var(--mark2);color:#fff;font-weight:800;padding:1px 10px;border-radius:8px;font-size:15px}
+#meet{max-width:860px}
+@media(max-width:759px){.lab figure{position:sticky;top:0;z-index:1;background:var(--mint);padding-block:8px;margin-block:-8px}#doll{height:min(34vh,290px);width:auto}}
+@media(min-width:760px){.lab{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.lab figure{justify-self:center;width:min(100%,430px)}}
+@media(max-width:379px){#walk #steps{gap:2px}#walk #steps button{font-size:12px}}
+@media(max-width:339px){#walk #steps button{font-size:11px}}
+</style>
+<link rel="stylesheet" href="site.css"></head><body>
+<header class="band sun" style="padding-bottom:0"><div class="in"><div><b>Vlad Katsman</b> &nbsp;Computer vision projects, in doodles</div>
+<nav><a href="index.html">All projects</a><a href="https://www.linkedin.com/in/katsmanv">LinkedIn</a><a href="mailto:katsmanva@gmail.com">katsmanva@gmail.com</a></nav></div></header>
+<main>
+<section class="band sun"><div class="in hero">
+<div class="intro"><h1>Tag every detail, find a similar product</h1>
+<div><p class="fact">Syte, senior computer vision and deep learning engineer, 2023&#8288;–&#8288;2025. Both models ran for real online stores</p>
+<p>Online stores sell thousands of products: clothes, jewelry and furniture. I worked on two computer vision parts: models that name the details of a product from its photo, and the search for similar products, for example when the product a shopper wants is sold out.</p></div></div>
+<div class="walk" id="walk"><b id="wt">See how it works</b><button id="play"></button><div id="steps"></div>
+<svg id="stage" class="paper" viewBox="0 0 1200 760" role="img" aria-label="Doodle of an online store page: a photo of a man in a blue checked shirt, jeans and sneakers, and the product name, price and an Add to cart button"></svg>
+<div id="cap"><span id="count"></span><div id="say"></div></div></div>
+<p class="note">Please note: this story is simplified. The details are not exact, and they do not represent the real or final product, algorithm or solution.</p>
+</div></section>
+<section class="band mint"><div class="in"><h2>Every tag is a question</h2>
+<p>For every product photo, the attribute models answer questions like these, for clothes, jewelry and furniture. Here you pick the answers, and the doodle changes. The models work the other way: they see the photo and give the answers.</p>
+<div class="lab"><figure><svg id="doll" class="paper" viewBox="-260 70 520 670" role="img" aria-label="Doodle of the product you build"></svg><figcaption><b>What the models answer</b><div id="out" class="tags" aria-live="polite"></div></figcaption></figure>
+<div><div id="kinds" role="group" aria-label="Product"></div><div id="opts"></div><button id="dice">Surprise me</button></div></div></div></section>
+<section class="band"><div class="in"><h2>What makes two dresses similar?</h2>
+<p>Products are compared only inside their group: a dress with other dresses, a sofa with other sofas. Inside a group, similar has to mean similar to a shopper, and people marked pairs of products for that.</p>
+<p>This dataset was partly built already. I refined it in a few rounds, to understand what makes a group of products similar, and how much we can trust the marks. Some pairs are clear. For other pairs, the answer depends on the person.</p>
+<div class="pair three"><figure><svg id="pair1" class="paper" viewBox="0 0 600 400" role="img" aria-label="Two green dresses of the same cut, one with flowers and one with dots, marked similar"></svg><figcaption><b>Clear: similar</b>The same cut and color. Only the texture is different</figcaption></figure>
+<figure><svg id="pair2" class="paper" viewBox="0 0 600 400" role="img" aria-label="A green midi dress with short sleeves and a green maxi dress with long sleeves, both with flowers, marked with a question mark"></svg><figcaption><b>Not clear: it depends</b>The same color and pattern, but longer, with long sleeves. Some people say similar, and some do not</figcaption></figure>
+<figure><svg id="pair3" class="paper" viewBox="0 0 600 400" role="img" aria-label="A green midi dress with flowers and a short black dress with no sleeves, marked not similar"></svg><figcaption><b>Clear: not similar</b>Both are dresses, but the length, sleeves, color and pattern are all different</figcaption></figure></div></div></section>
+<section class="band mint"><div class="in"><h2>A new model in 3 weeks, not 3 months</h2>
+<p>Before, a new model went through 8 or 9 steps, and each step had a meeting with all the teams: annotation, training, engineering, product and deployment. They reviewed model results, new annotation classes, new ideas for grouping, and more. Usually only one or two teams had something to deliver or change. One cycle took about 3 months.</p>
+<p>I redesigned the pipeline for training, evaluation and deployment. We also made the decisions scoped: each team decides about its own part. All the teams meet only twice: at the start of the cycle, and before deployment, with all the feedback gathered, to decide: deploy, or start a new cycle. In between, only the teams involved meet. Now one cycle takes about 3 weeks.</p>
+<figure style="margin-top:24px"><svg id="meet" class="paper" viewBox="0 0 770 520" role="img" aria-label="First the camera shows Before: five teams sit in 9 meetings, from the start of the cycle on; most of them are asleep, while only one or two teams have something to deliver. A calendar counts the days, and the new model reaches the stores after about 3 months. Then it shows After: all the teams meet on day 1 to start the cycle, three of them meet once in the middle, each team works on its own part, and all of them meet again on day 21 before deployment; the new model reaches the stores after about 3 weeks."></svg></figure>
+<button id="go" style="margin-top:16px;padding:6px 18px">Play again</button></div></section>
+<section class="band sun"><div class="in"><h2>My part, and how far it went</h2>
+<p>Both models ran in the product, for real online stores.</p>
+<p>For the attributes, I re-collected and cleaned the datasets, trained the models and built the tests. For similar products, my part was the similarity engine: the encoder that turns a product photo into a point on the map. Its dataset was partly built already, and I refined it in a few rounds. The product also had a recommendation part, which was not my work.</p>
+<p><a href="index.html">Back to the main page: all projects</a></p></div></section>
+</main>
+<footer class="band"><div class="in"><small>Every picture here is a doodle that shows the idea. There are no company images, data or real model results. The products and prices are made up.</small></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script src="walk.js"></script>
+<script src="site.js"></script><script src="syte.js"></script></body></html>
