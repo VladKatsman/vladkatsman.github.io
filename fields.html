@@ -33,29 +33,30 @@ small{font-size:15px;color:var(--soft)}
 
 @media (max-width:379px){#walk #steps{gap:2px}#walk #steps button{font-size:11.5px}}@media (max-width:339px){#walk #steps{gap:1px;padding:0 4px 5px}#walk #steps button{font-size:11px}}  /* 7 steps fit a 320 px phone */
 </style>
-<link rel="stylesheet" href="site.css"></head><body>
+<link rel="stylesheet" href="site.css?v=2"></head><body>
 <header class="band sun" style="padding-bottom:0"><div class="in"><div><b>Vlad Katsman</b> &nbsp;Computer vision projects, in doodles</div>
 <nav><a href="index.html">All projects</a><a href="https://www.linkedin.com/in/katsmanv">LinkedIn</a><a href="mailto:katsmanva@gmail.com">katsmanva@gmail.com</a></nav></div></header>
 <main>
 <section class="band sun"><div class="in hero">
 <div class="intro"><h1>Find farm fields from space</h1>
 <div><p class="fact">Ricult, computer vision engineer, 2019. Proof of concept</p>
-<p>The goal was to find every field in a satellite image automatically. I suggested this project and did it end to end: the idea, the KPIs, the annotations, the work with people in the field, the model, and the way back to map coordinates.</p></div></div>
-<div class="walk" id="walk"><b id="wt">See how it works</b><button id="play"></button><div id="steps"></div>
+<p>How my own idea turned satellite images into field borders, from the first KPI to map coordinates.</p></div></div>
+<div class="stats"><div><b>My idea</b><span>I suggested this project to the company</span></div><div><b>End to end</b><span>KPIs, annotations, the model and map coordinates</span></div></div>
+<div class="story">
+<div><span class="tag">Problem</span><p>Ricult had an algorithm that predicts the growing conditions on a farm from satellite sensor data. It needs to know where the farm land is, and borders drawn by hand are hard to get.</p><div class="duo"><figure><svg id="all" class="paper" role="img" aria-label="Dots of sensor data over the whole area"></svg><figcaption><b>Sensor data for the whole area</b>The road, the river and the houses are in it too</figcaption></figure><figure><svg id="only" class="paper" role="img" aria-label="Dots of sensor data only inside the fields"></svg><figcaption><b>Sensor data for the fields</b>Only the places where something grows</figcaption></figure></div></div>
+<div><span class="tag">Key decision</span><p>Add a third answer to field and not field: the border line around each field. Neighbors no longer melt into one big shape, and the model finds the fields one by one.</p><div class="duo"><figure><svg id="melt" class="paper" role="img" aria-label="Four fields marked as one big shape"></svg><figcaption><b>Field or not field</b>One big shape</figcaption></figure><figure><svg id="ring" class="paper" role="img" aria-label="Four fields, each with a border line around it"></svg><figcaption><b>With the border line</b>Four separate fields</figcaption></figure></div></div>
+<div><span class="tag">My part</span><p>I suggested this project and did it end to end: the idea, the KPIs, the annotations, the work with people in the field, the model, and the way back to map coordinates.</p></div>
+<div><span class="tag">Result</span><p>A working proof of concept: a satellite image goes in, and field borders with map coordinates come out.</p></div>
+</div>
+</div></section>
+<section class="band"><div class="in hero"><div><h2>The concept behind it</h2>
+<p>The story above is the real work. Below is a simplified, playful look at the concept: how a satellite image becomes fields with map coordinates. Press Play, or tap a step.</p></div>
+<div class="walk" id="walk"><b id="wt">See how the concept works</b><button id="play"></button><div id="steps"></div>
 <svg id="stage" class="paper" viewBox="0 0 1200 760" role="img" aria-label="Doodle of farmland from above, with a river, a road, houses and a patch of sand"></svg>
 <div id="cap"><span id="count"></span><div id="say"></div><div id="knife" hidden><label for="cut">Drag to shrink, then grow back</label><input id="cut" type="range" min="0" max="100" value="0"><b id="n"></b></div></div></div>
 <p class="note">Please note: this story is simplified. The details are not exact, and they do not represent the real or final product, algorithm or solution.</p>
 </div></section>
-<section class="band beige"><div class="in"><h2>Why find the fields?</h2>
-<p>Ricult had an algorithm that takes satellite sensor data and predicts the growing conditions on a farm. It needs to know where the farm land is. Borders drawn by hand are hard to get, so my part was to find them automatically.</p>
-<div class="pair"><figure><svg id="all" class="paper" role="img" aria-label="Dots of sensor data over the whole area"></svg><figcaption><b>Sensor data for the whole area</b>The road, the river and the houses are in it too</figcaption></figure>
-<figure><svg id="only" class="paper" role="img" aria-label="Dots of sensor data only inside the fields"></svg><figcaption><b>Sensor data for the fields</b>Only the places where something grows</figcaption></figure></div></div></section>
-<section class="band mint"><div class="in"><h2>The border line became a class</h2>
-<p>At first the model had two answers: field or not field. Neighbors melted into one big shape, because only a thin path divides them.</p>
-<p>So I added a third answer: the border line around each field. It cuts the marked area into separate objects. A model that only labels pixels starts to work like a detector and finds the fields one by one. In training, mistakes on the border line cost the most.</p>
-<div class="pair"><figure><svg id="melt" class="paper" role="img" aria-label="Four fields marked as one big shape"></svg><figcaption><b>Field or not field</b>One big shape</figcaption></figure>
-<figure><svg id="ring" class="paper" role="img" aria-label="Four fields, each with a border line around it"></svg><figcaption><b>With the border line</b>Four separate fields</figcaption></figure></div></div></section>
-<section class="band"><div class="in"><h2>Why do the tiles overlap?</h2>
+<section class="band mint"><div class="in"><h2>Why do the tiles overlap?</h2>
 <p>At the edge of a tile the model sees only a part of a field, so it makes more mistakes there. Every tile is a bit bigger than it has to be. After the model is done, the weak edges are cut off and the good middle parts are put together.</p>
 <div class="pair"><figure><svg id="side" class="paper" role="img" aria-label="A field with a gap where two tiles meet"></svg><figcaption><b>Tiles side by side</b>The field breaks where they meet</figcaption></figure>
 <figure><svg id="over" class="paper" role="img" aria-label="A complete field across two overlapping tiles"></svg><figcaption><b>Tiles that overlap</b>The field stays whole</figcaption></figure></div></div></section>
@@ -63,5 +64,5 @@ small{font-size:15px;color:var(--soft)}
 </main>
 <footer class="band"><div class="in"><small>Every picture here is a doodle that shows the idea. There are no company images, data or real model results. The coordinates are made up.</small></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
-<script src="walk.js"></script>
-<script src="site.js"></script><script src="fields.js"></script></body></html>
+<script src="walk.js?v=2"></script>
+<script src="site.js?v=2"></script><script src="fields.js?v=2"></script></body></html>

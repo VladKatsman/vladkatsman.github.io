@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Projects in doodles</title>
-<meta name="description" content="Six AI and computer vision projects, each explained with hand-drawn doodles and a short step-by-step walkthrough.">
+<title>Vlad Katsman, senior AI/ML engineer</title>
+<meta name="description" content="Vlad Katsman, senior AI/ML engineer in computer vision. 7+ years from data to production, for medical imaging, retail and e-commerce. Six projects, each with the result, my part and a short walkthrough in doodles.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vlad Katsman">
 <meta property="og:url" content="https://vladkatsman.github.io/">
-<meta property="og:title" content="Vlad Katsman: AI and computer vision projects, in doodles">
-<meta property="og:description" content="Six AI and computer vision projects, each explained with hand-drawn doodles and a short step-by-step walkthrough.">
+<meta property="og:title" content="Vlad Katsman, senior AI/ML engineer in computer vision">
+<meta property="og:description" content="7+ years of computer vision, from data to production. Six projects, each with the result, my part and a short walkthrough in doodles.">
 <meta property="og:image" content="https://vladkatsman.github.io/share_home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Six hand-drawn project cards: hair in three colors, farm fields with corner coordinates, a self-checkout, a tagged shirt, AI agents for security alerts, and a dog with an X-ray of its chest">
+<meta property="og:image:alt" content="Under the title Senior AI/ML engineer, computer vision: six hand-drawn project cards: a self-checkout, a tagged shirt, a dog with an X-ray of its chest, AI agents for security alerts, farm fields with corner coordinates, and hair in three colors">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="The home page of an AI and computer vision portfolio told with hand-drawn doodles. Six large drawn cards open the projects: change the hair color in a photo, find farm fields in satellite images, recognize products at a self-checkout, tag clothes in online stores and find similar ones, a team of AI agents that takes the first look at security alerts, and an AI that reads a dog's X-rays and decides if a person must look. Bright yellow, marker-style lettering, illustrated portfolio.">
+<meta name="claude:search" content="The home page of a senior AI/ML engineer in computer vision, told with hand-drawn doodles. First his role, his years and three results: a team of 9 people he built in 2 years and a $10M round, a 4 times shorter deployment cycle, human involvement cut in half for several findings. Then six drawn project cards in three groups: main projects (a self-checkout, product tags and similar products, an AI that reads pet X-rays), a side project with AI agents for security alerts, and earlier work (farm fields from space, hair color). Bright yellow, marker-style lettering, illustrated portfolio.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17102c);--ink:light-dark(#1b1b1f,#f6f1ff);--sun:light-dark(#ffd53d,#33235f);--soft:light-dark(#4a4650,#cdc3e6)}
@@ -25,26 +25,58 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var
 header .in{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between}header b{font-size:22px;font-weight:800}
 a{color:inherit;text-decoration-thickness:2px;text-underline-offset:4px}a:focus-visible{outline:3px solid var(--main);outline-offset:5px}
 nav{display:flex;flex-wrap:wrap;gap:0 20px}nav a{padding-block:10px}
-h1,h2{font-weight:800;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(25px,2.6vw,32px);margin-top:16px}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(25px,2.6vw,32px);margin-top:16px}
 p{margin:10px 0 0;max-width:62ch}
-.cards{display:grid;gap:36px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:32px}
-.cards a{text-decoration:none;display:block}.cards a:hover h2{color:var(--main)}
+.cards{display:grid;gap:36px 40px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));margin-top:18px}
+.cards h3{font-size:clamp(25px,2.6vw,32px);margin-top:16px}
+.cards a{text-decoration:none;display:block}.cards a:hover h3{color:var(--main)}
 .paper{background:#fff;border:3px solid var(--ink);border-radius:14px 18px 12px 20px/18px 12px 20px 14px;display:block;width:100%}
 .fact{font-weight:600;color:var(--soft)}small{font-size:15px;color:var(--soft)}
+.lede{font-size:clamp(19px,1.8vw,24px);font-weight:600;max-width:58ch;margin-top:14px}.lede+p{font-size:clamp(18px,1.6vw,21px);max-width:58ch}
+.proof{display:grid;gap:16px 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:26px}
+.proof a{display:block;text-decoration:none;background:var(--bg);border:3px solid var(--ink);border-radius:14px 18px 12px 20px/18px 12px 20px 14px;padding:14px 18px 16px}
+.proof b{display:block;font-size:clamp(26px,2.6vw,34px);font-weight:800;line-height:1.1}.proof span{display:block;margin-top:6px;font-weight:600;color:var(--soft);line-height:1.35}
+.proof a:hover b{color:var(--main)}
+h2.group{font-size:clamp(23px,2.2vw,28px);margin-top:52px}.lead-in{margin-top:26px}
+@media(min-width:1160px){.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}.more>div:last-child{grid-column:span 2}
+.more>div:first-child .cards{grid-template-columns:minmax(0,1fr)}.more>div:last-child .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html{scroll-snap-type:y proximity}header{scroll-snap-align:start}.screen{scroll-snap-align:start;min-height:100svh;display:flex;align-items:center}.screen>.in{width:100%}
+.first{min-height:calc(100svh - 64px);display:flex;align-items:center;padding-top:8px}.first>.in{width:100%}
+.cue{display:inline-block;margin-top:30px;font-weight:700;text-decoration:none;color:var(--soft)}.cue:hover{color:var(--main)}
+.split{display:grid;gap:26px 56px;align-items:center}.pic{display:block}
+@media(min-width:960px){.split{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.split.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.split.flip .pic{order:2}}
+.kicker{margin:0;font-size:16px;font-weight:800;color:light-dark(#6a35c9,#c3a8ff)}
+.split h2{font-size:clamp(30px,3.3vw,44px);margin-top:8px}.split h2 a{text-decoration:none}.split h2 a:hover{color:var(--main)}
+.punch{margin-top:18px;font-size:clamp(22px,2.1vw,28px);font-weight:800;line-height:1.2}
+.go{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:8px 18px;min-height:44px;border-radius:12px 16px 11px 15px;background:var(--main);color:light-dark(#fff,#17102c);font-weight:700;text-decoration:none}
+.go:hover{background:color-mix(in srgb,var(--main) 85%,var(--ink))}
+.cards.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));max-width:1100px}
+#p-earlier h2.group{margin-top:6px}
 </style>
-<link rel="stylesheet" href="site.css"></head><body>
+<link rel="stylesheet" href="site.css?v=2"></head><body>
 <header class="band sun" style="padding-bottom:0"><div class="in"><b>Vlad Katsman</b>
 <nav><a href="https://www.linkedin.com/in/katsmanv">LinkedIn</a><a href="mailto:katsmanva@gmail.com">katsmanva@gmail.com</a></nav></div></header>
-<main class="band sun"><div class="in"><h1>AI and computer vision projects, in doodles</h1>
-<p style="max-width:none">Made with Claude. No real products, system designs or algorithms are shown, only concepts.</p>
-<div class="cards">
-<a href="hair.html"><svg id="hair" class="paper" viewBox="-330 -150 660 400" role="img" aria-label="Doodle of three heads with brown, lilac and green hair"></svg><h2>Change the hair color, and nothing else</h2><p class="fact">DeepNan, 2018&#8288;–&#8288;2019</p><p>Find every bit of hair in a photo and leave the skin alone.</p></a>
-<a href="fields.html"><svg id="land" class="paper" viewBox="0 0 660 400" role="img" aria-label="Doodle of nine farm fields from above; the middle one is marked, with the coordinates of its corners and dots of sensor data inside"></svg><h2>Find farm fields from space</h2><p class="fact">Ricult, 2019</p><p>Turn a satellite image into field borders with map coordinates.</p></a>
-<a href="checkout.html"><svg id="shop" class="paper" viewBox="0 0 660 400" role="img" aria-label="Doodle of a camera above a scale with milk, soda and chocolate"></svg><h2>A self-checkout that sees your products</h2><p class="fact">Supersmart, 2019&#8288;–&#8288;2023</p><p>Recognize every product on the scale with one camera.</p></a>
-<a href="syte.html"><svg id="style" class="paper" viewBox="0 0 660 400" role="img" aria-label="Doodle of a blue checked shirt on a hanger with violet tags, next to a map of shirts where the three nearest ones are circled"></svg><h2>Tag every detail, find a similar product</h2><p class="fact">Syte, 2023&#8288;–&#8288;2025</p><p>Name the details of a product from its photo, and show similar ones when it is sold out.</p></a>
-<a href="soc.html"><svg id="soc" class="paper" viewBox="0 0 660 400" role="img" aria-label="Doodle in two rows that differ only in the Tier 1 column. Human SOC: a pile of alerts goes to a tired Tier 1 analyst. AI SOC: a robot with a bow tie does Tier 1 and closes the alerts with green checks. In both rows one alert goes on to the same two Tier 2 and Tier 3 investigators with magnifiers"></svg><h2>AI agents take the first look at security alerts</h2><p class="fact">AI SOC, a side project, 2026</p><p>AI agents do the Tier 1 check of each alert. Tier 2 and Tier 3 analysts still investigate the alerts that need a person.</p></a>
-<a href="xray.html"><svg id="xray" class="paper" viewBox="0 0 660 400" role="img" aria-label="Doodle of a dog whose chest shows as an X-ray inside a scan frame; a small spot in the lung is circled and named lung mass. Two arrows lead to: if sure, done by AI; if not sure, a human specialist"></svg><h2>An AI that reads pet X-rays</h2><p class="fact">SignalPET, 2025&#8288;–&#8288;2026</p><p>Read every X-ray of a pet, show where each finding is, and decide if a person must look.</p></a>
-</div></div></main>
-<footer class="band"><div class="in"><small>Every picture here is a doodle. There are no company images, data or real model results. More projects are coming.</small></div></footer>
+<main>
+<section class="band sun first" id="top"><div class="in"><h1>Senior AI/ML engineer, computer vision</h1>
+<p class="lede">7+ years of computer vision, from data to production, for medical imaging, retail and e-commerce.</p>
+<p>I studied economics first, so I start from what the business needs. Then I reshape the problem until the AI can deliver it.</p>
+<div class="proof">
+<a href="checkout.html"><b>Built a team of 9 in 2&nbsp;years</b><span>At Supersmart, I hired 2 engineers, set up an in-house team of 7 annotators, and demoed our self-checkout to investors in a $10M round.</span></a>
+<a href="syte.html"><b>4&nbsp;times shorter deployment cycle</b><span>I redesigned how five teams at Syte build and release new models.</span></a>
+<a href="xray.html"><b>Cut human involvement in&nbsp;half</b><span>For several findings, my SignalPET models can halve the cases a specialist must read.</span></a>
+</div>
+<a class="cue" href="#p-supersmart">Scroll down for the projects <span aria-hidden="true">&darr;</span></a>
+</div></section>
+<section class="band screen" id="p-supersmart"><div class="in split"><a class="pic" href="checkout.html" tabindex="-1"><svg id="shop" class="paper" viewBox="0 0 660 400" role="img" aria-label="Doodle of a camera above a scale with milk, soda and chocolate"></svg></a><div><p class="kicker">Main project 1 of 3</p><h2><a href="checkout.html">A self-checkout that sees your products</a></h2><p class="fact">Supersmart, 2019&#8288;–&#8288;2023</p><p class="punch">A new product, instead of a project with no value</p><p>A colleague and I proposed it, and I built a team of 9 for it. It recognized about 1,500 products, and I demoed it to investors in a $10M round.</p><a class="go" href="checkout.html">Read the story <span aria-hidden="true">&rarr;</span></a></div></div></section>
+<section class="band screen sun" id="p-syte"><div class="in split flip"><a class="pic" href="syte.html" tabindex="-1"><svg id="style" class="paper" viewBox="0 0 660 400" role="img" aria-label="Doodle of a blue checked shirt on a hanger with violet tags, next to a map of shirts where the three nearest ones are circled"></svg></a><div><p class="kicker">Main project 2 of 3</p><h2><a href="syte.html">Tag every detail, find a similar product</a></h2><p class="fact">Syte, 2023&#8288;–&#8288;2025</p><p class="punch">4 times shorter deployment cycle</p><p>Models that tag products and find similar ones, for real online stores. I also redesigned how five teams build and release them.</p><a class="go" href="syte.html">Read the story <span aria-hidden="true">&rarr;</span></a></div></div></section>
+<section class="band screen" id="p-signalpet"><div class="in split"><a class="pic" href="xray.html" tabindex="-1"><svg id="xray" class="paper" viewBox="0 0 660 400" role="img" aria-label="Doodle of a dog whose chest shows as an X-ray inside a scan frame; a small spot in the lung is circled and named lung mass. Two arrows lead to: if sure, done by AI; if not sure, a human specialist"></svg></a><div><p class="kicker">Main project 3 of 3</p><h2><a href="xray.html">An AI that reads pet X-rays</a></h2><p class="fact">SignalPET, 2025&#8288;–&#8288;2026</p><p class="punch">Human involvement cut in half, for several findings</p><p>I designed one model for each body region and built all of its parts. I also built the release check that decides when a new model is worth it.</p><a class="go" href="xray.html">Read the story <span aria-hidden="true">&rarr;</span></a></div></div></section>
+<section class="band screen sun" id="p-aisoc"><div class="in split flip"><a class="pic" href="soc.html" tabindex="-1"><svg id="soc" class="paper" viewBox="0 0 660 400" role="img" aria-label="Doodle in two rows that differ only in the Tier 1 column. Human SOC: a pile of alerts goes to a tired Tier 1 analyst. AI SOC: a robot with a bow tie does Tier 1 and closes the alerts with green checks. In both rows one alert goes on to the same two Tier 2 and Tier 3 investigators with magnifiers"></svg></a><div><p class="kicker">Side project: AI agents</p><h2><a href="soc.html">AI agents take the first look at security alerts</a></h2><p class="fact">AI SOC, a side project, 2026. A prototype</p><p class="punch">AI takes Tier 1. People keep Tier 2 and Tier 3.</p><p>A team of AI agents checks each alert and collects facts before a verdict. It was tried on test alerts.</p><a class="go" href="soc.html">Read the story <span aria-hidden="true">&rarr;</span></a></div></div></section>
+<section class="band screen" id="p-earlier"><div class="in"><p class="kicker">Earlier work</p><h2 class="group">Where I started</h2>
+<div class="cards two">
+<a href="fields.html"><svg id="land" class="paper" viewBox="0 0 660 400" role="img" aria-label="Doodle of nine farm fields from above; the middle one is marked, with the coordinates of its corners and dots of sensor data inside"></svg><h3>Find farm fields from space</h3><p class="fact">Ricult, 2019</p><p>I suggested this project and did it end to end: from a satellite image to field borders with map coordinates.</p></a>
+<a href="hair.html"><svg id="hair" class="paper" viewBox="-330 -150 660 400" role="img" aria-label="Doodle of three heads with brown, lilac and green hair"></svg><h3>Change the hair color, and nothing else</h3><p class="fact">DeepNan, 2018&#8288;–&#8288;2019</p><p>To find hair better, I taught the model faces too. Then the hair outline followed the hair closely.</p></a>
+</div></div></section>
+</main>
+<footer class="band"><div class="in"><small>The drawings show simplified concepts, not the real systems or company data.</small></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
-<script src="site.js"></script><script src="portrait.js"></script><script src="index.js"></script></body></html>
+<script src="site.js?v=2"></script><script src="portrait.js?v=2"></script><script src="index.js?v=2"></script></body></html>

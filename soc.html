@@ -43,30 +43,36 @@ small{font-size:15px;color:var(--soft)}
 @media(max-width:379px){#walk #steps{gap:2px}#walk #steps button{font-size:12px}}
 @media(max-width:339px){#walk #steps button{font-size:11px}}
 </style>
-<link rel="stylesheet" href="site.css"></head><body>
+<link rel="stylesheet" href="site.css?v=2"></head><body>
 <header class="band sun" style="padding-bottom:0"><div class="in"><div><b>Vlad Katsman</b> &nbsp;AI and computer vision projects, in doodles</div>
 <nav><a href="index.html">All projects</a><a href="https://www.linkedin.com/in/katsmanv">LinkedIn</a><a href="mailto:katsmanva@gmail.com">katsmanva@gmail.com</a></nav></div></header>
 <main>
 <section class="band sun"><div class="in hero">
 <div class="intro"><h1>AI agents take the first look at security alerts</h1>
 <div><p class="fact">AI SOC, a side project with a partner, 2026. A prototype, tried on test alerts</p>
-<p>A security operations center (SOC) watches the computers of its client companies. Every computer, server and firewall sends its logs to one place, and detection rules raise alerts. Many alerts are harmless, but an analyst has to check each one. I built the triage harness: a team of AI agents that checks the alert first, so the analyst gets only the alerts that need a person.</p></div></div>
-<div class="walk" id="walk"><b id="wt">See how it works</b><button id="play"></button><div id="steps"></div>
+<p>How AI agents can take the Tier 1 check of security alerts, while people keep the deep investigations.</p></div></div>
+<div class="stats"><div><b>Tier 1 only</b><span>AI does the first check; Tier 2 and Tier 3 stay with people</span></div><div><b>3 sub-agents</b><span>for the logs, the computer and the attack paths, under one orchestrator</span></div><div><b>Prototype</b><span>tried on test alerts, not on the live alerts of a client</span></div></div>
+<div class="story">
+<div><span class="tag">Problem</span><p>A security operations center watches the computers of its client companies, and its rules raise many alerts. Many alerts are harmless, but a Tier 1 analyst has to check each one.</p></div>
+<div><span class="tag">Key decision</span><p>AI does only the Tier 1 check, and Tier 2 and Tier 3 analysts still investigate. The agents collect facts before a verdict, because the same rule fires for an attack and for a normal IT job.</p></div>
+<div class="wide"><p><b>Same alert, two answers.</b> The alert alone does not tell them apart. The facts that the sub-agents bring back do.</p>
+<div class="pair"><figure><svg id="fp" class="paper" viewBox="0 0 600 420" role="img" aria-label="An alert, PowerShell ran a hidden command on a backup server. Findings: a nightly backup task started it, it is a known IT script, and there is no new path to the admins. Stamp: closed, false positive"></svg><figcaption><b>A normal job: closed</b>A nightly backup task runs the same command. The harness closes the alert and writes down why.</figcaption></figure>
+<figure><svg id="tp" class="paper" viewBox="0 0 600 420" role="img" aria-label="An alert, PowerShell ran a hidden command on the laptop PC-17. Findings: a file from an email started it, a new startup item appeared after it, and the user is 4 steps from the admin group. Stamp: ticket, true positive"></svg><figcaption><b>An attack: a ticket</b>The same rule, but a file from an email started it. The harness opens a ticket for an analyst.</figcaption></figure></div></div>
+<div><span class="tag">My part</span><p>I built the triage harness: the orchestrator and its three sub-agents, the verdict, the ticket or close step, and the audit log. The agents run on Claude. My partner built the data side.</p></div>
+<div><span class="tag">Result</span><p>It is a prototype. It ran on test alerts, not on the live alerts of a client.</p></div>
+<div class="wide"><div class="pair"><figure><svg id="data" class="paper" viewBox="0 0 600 340" role="img" aria-label="Computers, servers and a firewall send their facts to three places: the logs, a tool on each computer, and a graph of users and computers"></svg><figcaption><b>My partner: the data side</b>The logs of every computer, server and firewall, a tool on each computer, and the graph of users, groups and computers.</figcaption></figure>
+<figure><svg id="mine" class="paper" viewBox="0 0 600 340" role="img" aria-label="The robot orchestrator with its three sub-agents, a verdict card, a ticket and the audit log"></svg><figcaption><b>Me: the triage harness</b>The orchestrator and its three sub-agents, the verdict, the ticket or close step, and the audit log. The agents run on Claude.</figcaption></figure></div></div>
+</div>
+</div></section>
+<section class="band"><div class="in hero"><div><h2>The concept behind it</h2>
+<p>The story above is the real work. Below is a simplified, playful look at the concept: how a team of AI agents checks one alert. Press Play, or tap a step.</p></div>
+<div class="walk" id="walk"><b id="wt">See how the concept works</b><button id="play"></button><div id="steps"></div>
 <svg id="stage" class="paper" viewBox="0 0 1200 760" role="img" aria-label="Doodle of an alert card, a robot orchestrator with a baton, three small robot sub-agents and three sources of facts: logs, the computer, and a graph of attack paths. The sub-agents bring back findings, the orchestrator gives a verdict, and the alert becomes a ticket with a line in the audit log"></svg>
 <div id="cap"><span id="count"></span><div id="say"></div></div></div>
 <p class="note">Please note: this story is simplified. The details are not exact, and they do not represent the real or final product, algorithm or solution.</p>
-</div></section>
-<section class="band mint"><div class="in"><h2>Same alert, two answers</h2>
-<p>The same detection rule fires for an attack and for a normal IT job. The alert alone does not tell them apart. The facts that the sub-agents bring back do.</p>
-<div class="pair"><figure><svg id="fp" class="paper" viewBox="0 0 600 420" role="img" aria-label="An alert, PowerShell ran a hidden command on a backup server. Findings: a nightly backup task started it, it is a known IT script, and there is no new path to the admins. Stamp: closed, false positive"></svg><figcaption><b>A normal job: closed</b>A nightly backup task runs the same command. The harness closes the alert and writes down why.</figcaption></figure>
-<figure><svg id="tp" class="paper" viewBox="0 0 600 420" role="img" aria-label="An alert, PowerShell ran a hidden command on the laptop PC-17. Findings: a file from an email started it, a new startup item appeared after it, and the user is 4 steps from the admin group. Stamp: ticket, true positive"></svg><figcaption><b>An attack: a ticket</b>The same rule, but a file from an email started it. The harness opens a ticket for an analyst.</figcaption></figure></div></div></section>
-<section class="band sun"><div class="in"><h2>My part, and how far it went</h2>
-<div class="pair"><figure><svg id="data" class="paper" viewBox="0 0 600 340" role="img" aria-label="Computers, servers and a firewall send their facts to three places: the logs, a tool on each computer, and a graph of users and computers"></svg><figcaption><b>My partner: the data side</b>The logs of every computer, server and firewall, a tool on each computer, and the graph of users, groups and computers.</figcaption></figure>
-<figure><svg id="mine" class="paper" viewBox="0 0 600 340" role="img" aria-label="The robot orchestrator with its three sub-agents, a verdict card, a ticket and the audit log"></svg><figcaption><b>Me: the triage harness</b>The orchestrator and its three sub-agents, the verdict, the ticket or close step, and the audit log. The agents run on Claude.</figcaption></figure></div>
-<p>It is a prototype. It ran on test alerts, not on the live alerts of a client.</p>
 <p><a href="index.html">Back to the main page: all projects</a></p></div></section>
 </main>
 <footer class="band"><div class="in"><small>Every picture here is a doodle that shows the idea. There are no client data, logs or real results. The names, computers and alerts are made up.</small></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
-<script src="walk.js"></script>
-<script src="site.js"></script><script src="soc.js"></script></body></html>
+<script src="walk.js?v=2"></script>
+<script src="site.js?v=2"></script><script src="soc.js?v=2"></script></body></html>

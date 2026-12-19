@@ -34,20 +34,30 @@ h3{font-size:27px;font-weight:800;line-height:1.15;margin:36px 0 0}
 @media(max-width:700px){#heads{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){#heads g{transition:none}}
 </style>
-<link rel="stylesheet" href="site.css"></head><body>
+<link rel="stylesheet" href="site.css?v=2"></head><body>
 <header class="band sun" style="padding-bottom:0"><div class="in"><div><b>Vlad Katsman</b> &nbsp;Computer vision projects, in doodles</div>
 <nav><a href="index.html">All projects</a><a href="https://www.linkedin.com/in/katsmanv">LinkedIn</a><a href="mailto:katsmanva@gmail.com">katsmanva@gmail.com</a></nav></div></header>
 <main>
 <section class="band sun"><div class="in hero">
 <div class="intro"><h1>Change the hair color, and nothing else</h1>
 <div><p class="fact">DeepNan, applied researcher, 2018&#8288;–&#8288;2019. Proof of concept</p>
-<p>The goal was to show a person with a new hair color. The hard part is to find every bit of hair and leave the skin alone.</p></div></div>
-<div class="walk" id="walk"><b id="wt">See how it works</b><button id="play"></button><div id="steps"></div>
+<p>How teaching a model faces made it find hair better.</p></div></div>
+<div class="stats"><div><b>About 1,000</b><span>photos where I marked the face by hand</span></div><div><b>2 open sets</b><span>mixed, so the model learned from both equally</span></div></div>
+<div class="story">
+<div><span class="tag">Problem</span><p>Show a person with a new hair color. The hard part is to find every bit of hair and leave the skin alone. An open set with only the hair marked gave a coarse outline.</p><figure><svg id="bad" class="paper" viewBox="-210 -128 430 300" role="img" aria-label="Drawn head with a coarse, blocky hair area that misses the edges"></svg><figcaption><b>Trained on hair only</b>A coarse outline</figcaption></figure></div>
+<div><span class="tag">Key decision</span><p>Teach the model faces too. I marked the face in all of its about 1,000 photos by hand, and mixed them with about 2,900 photos from another open set.</p><figure><svg id="good" class="paper" viewBox="-210 -128 430 300" role="img" aria-label="Drawn head with a hair area that follows the hair exactly"></svg><figcaption><b>Trained on hair and face</b>An outline that follows the hair</figcaption></figure></div>
+<div><span class="tag">My part</span><p>Applied research: I read papers and suggested how to improve the model. I built the zoom and align step and the training data.</p></div>
+<div><span class="tag">Result</span><p>A proof of concept. With the face label, the hair outline followed the hair closely: better pixel by pixel, and better to people too. The face area was cut out before coloring, so the skin stayed safe.</p></div>
+</div>
+</div></section>
+<section class="band"><div class="in hero"><div><h2>The concept behind it</h2>
+<p>The story above is the real work. Below is a simplified, playful look at the concept: how a photo gets a new hair color, and nothing else. Press Play, or tap a step.</p></div>
+<div class="walk" id="walk"><b id="wt">See how the concept works</b><button id="play"></button><div id="steps"></div>
 <svg id="stage" class="paper" viewBox="0 0 1200 760" role="img" aria-label="Doodle of a mirror selfie: a person with a phone, the head tilted"></svg>
 <div id="cap"><span id="count"></span><div id="say"></div><div id="dye" hidden></div></div></div>
 <p class="note">Please note: this story is simplified. The details are not exact, and they do not represent the real or final product, algorithm or solution.</p>
 </div></section>
-<section class="band"><div class="in"><h2>Zoom and align: the step I use in almost every project</h2>
+<section class="band mint"><div class="in"><h2>Zoom and align: the step I use in almost every project</h2>
 <p>Before a model looks at an image, I make its job easier. I cut out the part that matters and turn it the right way. It is a small step, and I find it one of the most important.</p>
 <h3>Zoom: more dots for the hair</h3>
 <p>The hair model reads a small square image, only 256 by 256 pixels. The whole photo must shrink to fit it, so the hair gets only a small part of the dots. After both zooms, the hair fills most of the square, so the model can follow its edge.</p>
@@ -56,14 +66,9 @@ h3{font-size:27px;font-weight:800;line-height:1.15;margin:36px 0 0}
 <h3>Align: every head in the same position</h3>
 <p>In real photos, heads are tilted, and some are close while others are far away. After the alignment, the eyes are on one line and every head has the same size. The model does not have to learn every angle, so it can learn the hair. At the end, the result is turned back and put in its place in the photo.</p>
 <div id="heads"></div><button id="mix">Align them</button></div></section>
-<section class="band mint"><div class="in"><h2>To find hair better, I taught it faces</h2>
-<p>Figaro-1k is an open set of about 1,000 photos, and only the hair is marked. I marked the face in every photo by hand. Then I mixed it with about 2,900 photos from another open set, so the model learned from both equally.</p>
-<p>Before, the hair outline was coarse. With the face label, it followed the hair closely. It was better pixel by pixel, and it looked better to people too. The label also protected the skin: the face area was cut out before coloring.</p>
-<div class="pair"><figure><svg id="bad" class="paper" viewBox="-210 -128 430 300" role="img" aria-label="Drawn head with a coarse, blocky hair area that misses the edges"></svg><figcaption><b>Trained on hair only</b>A coarse outline</figcaption></figure>
-<figure><svg id="good" class="paper" viewBox="-210 -128 430 300" role="img" aria-label="Drawn head with a hair area that follows the hair exactly"></svg><figcaption><b>Trained on hair and face</b>An outline that follows the hair</figcaption></figure></div></div></section>
 <section class="band sun"><div class="in"><p style="margin:0"><a href="fields.html">Next project: find farm fields from space</a></p></div></section>
 </main>
 <footer class="band"><div class="in"><small>Every picture here is a doodle that shows the idea. There are no company images, data or real model results.</small></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
-<script src="walk.js"></script>
-<script src="site.js"></script><script src="portrait.js"></script><script src="hair.js"></script></body></html>
+<script src="walk.js?v=2"></script>
+<script src="site.js?v=2"></script><script src="portrait.js?v=2"></script><script src="hair.js?v=2"></script></body></html>

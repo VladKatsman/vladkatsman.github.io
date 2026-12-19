@@ -1835,15 +1835,6 @@
       };
     raf4 = requestAnimationFrame(f)
   };
-  sceneAt(0);
-  $('go').onclick = meet;
-  const eye = new IntersectionObserver(e => {
-    if (e.some(q => q.isIntersecting)) {
-      eye.disconnect();
-      setTimeout(meet, 400)
-    }
-  }, {
-    threshold: .7
-  });
-  eye.observe(M)
+  sceneAt(TE); // no autoplay (V.K. 12-19): show the finished comparison until Play is pressed
+  $('go').onclick = () => { $('go').textContent = 'Play again'; meet() }
 }

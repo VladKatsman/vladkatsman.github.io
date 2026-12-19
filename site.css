@@ -30,3 +30,19 @@ header.band{padding-top:22px}section.band:first-of-type{padding-top:18px}
 #wt{font-size:25px;padding-left:24px}#play{margin:9px 12px 9px 8px;font-size:17px}#steps{gap:8px;padding:7px 8px}#steps button{font-size:15px}
 .walk #stage{border-width:3px 0 0 3px}#cap{padding:26px 28px;border-top:3px solid var(--ink)}
 #count{font-size:18px}#say h3{font-size:clamp(28px,2.5vw,36px);margin-top:2px}#say p{font-size:clamp(18px,1.5vw,22px);margin-top:12px}#dye{gap:10px;margin-top:18px}#dye button{width:46px;min-height:46px}#knife{margin-top:14px}}
+/* the short summary at the top of each project page: problem, my part, result, key decision */
+.brief{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;margin:22px 0 24px;padding:0;background:var(--ink);border:3px solid var(--ink);border-radius:18px 22px 17px 21px;overflow:hidden}
+.brief>div{background:var(--bg);padding:12px 16px 14px}.brief dt{font-size:15px;font-weight:800;color:light-dark(#6a35c9,#c3a8ff)}.brief dd{margin:3px 0 0;font-size:16px;line-height:1.4}
+@media(min-width:560px){.brief{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1160px){.brief{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* the value story at the top of a project page: number tiles, then Problem, Key decision, My part, Result */
+.stats{display:grid;gap:14px 18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin-top:6px}
+.stats>div{background:var(--bg);border:3px solid var(--ink);border-radius:14px 18px 12px 20px/18px 12px 20px 14px;padding:12px 16px 14px}
+.stats b{display:block;font-size:clamp(26px,2.6vw,34px);font-weight:800;line-height:1.1}.stats span{display:block;margin-top:4px;font-weight:600;color:var(--soft);line-height:1.35}
+.story{display:grid;gap:0 44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:0}
+.story>div{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0;justify-items:start;align-content:start}.story p{max-width:none;margin-top:8px}
+.story .tag{margin-top:30px;font-size:15px;font-weight:800;color:#fff;background:var(--mark2);padding:3px 12px;border-radius:9px 12px 8px 11px}
+.story figure{padding-top:16px;width:100%;align-self:start}
+.story>.wide{grid-column:1/-1;grid-row:auto;display:block;margin-top:26px}.story>.wide>p{max-width:none;margin-top:0}.story .wide .pair{margin-top:14px}
+.story .duo{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:16px;width:100%;align-self:start}.story .duo figure{padding-top:0}.story .duo figcaption b{font-size:17px}
+@media(max-width:559px){.story .duo{grid-template-columns:minmax(0,1fr)}}

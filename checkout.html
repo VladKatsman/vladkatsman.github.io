@@ -36,42 +36,44 @@ h3{font-size:27px;font-weight:800;line-height:1.15;margin:36px 0 0}
 @keyframes in{from{opacity:0}}.in2{animation:in .5s}
 #walk #steps{grid-auto-columns:auto}@media (min-width:960px) and (max-width:1099px){#walk #steps button{font-size:13.5px}}@media (max-width:419px){#walk #steps{gap:2px}#walk #steps button{font-size:11.5px;max-width:4.8em}}@media (max-width:379px){#walk #steps button{font-size:11px}}@media (max-width:359px){#walk #steps{gap:1px;padding:0 4px 5px}#walk #steps button{font-size:10px}}  /* Detection and Segmentation are long labels: each column takes its label width, and a label may break at its soft hyphen */
 </style>
-<link rel="stylesheet" href="site.css"></head><body>
+<link rel="stylesheet" href="site.css?v=2"></head><body>
 <header class="band sun" style="padding-bottom:0"><div class="in"><div><b>Vlad Katsman</b> &nbsp;Computer vision projects, in doodles</div>
 <nav><a href="index.html">All projects</a><a href="https://www.linkedin.com/in/katsmanv">LinkedIn</a><a href="mailto:katsmanva@gmail.com">katsmanva@gmail.com</a></nav></div></header>
 <main>
 <section class="band sun"><div class="in hero">
 <div class="intro"><h1>A self-checkout that sees your products</h1>
-<div><p class="fact">Supersmart, computer vision team lead, 2019&#8288;–&#8288;2023. Proof of concept, tested in two stores in Israel</p>
-<p>The goal was to recognize every product on the scale, with one camera above it.</p></div></div>
-<div class="walk" id="walk"><b id="wt">See how it works</b><button id="play"></button><div id="steps"></div>
+<div><p class="fact">Supersmart, computer vision team lead, 2019&#8288;–&#8288;2023</p>
+<p>How we closed a project with no business value and built a new product in its place.</p></div></div>
+<div class="stats"><div><b>Team of 9</b><span>built for this project in 2 years: 2 engineers I hired and 7 annotators</span></div><div><b>2 stores</b><span>where the proof of concept ran</span></div><div><b>About 1,500</b><span>products it recognized</span></div><div><b>$10M round</b><span>I ran the demos for investors</span></div></div>
+<div class="story">
+<div><span class="tag">Problem</span><p>My first task was a camera at the validation station, where the finished shopping is checked. A weight check already did this job well and cheaply. The camera added hardware, upkeep and data costs, and one camera cannot see through layers of products in bags.</p><figure><svg id="was" class="paper" viewBox="0 0 600 340" role="img" aria-label="A camera looks at a pile of bags and products"></svg><figcaption><b>Before: a camera over the finished shopping</b>Many products hide each other, and you cannot see clearly through the bags</figcaption></figure></div>
+<div><span class="tag">Key decision</span><p>A colleague and I proposed to close this project and build a new product: a self-checkout with a camera over the scale. There, the camera sees every product on its own turn.</p><figure><svg id="now" class="paper" viewBox="0 0 600 340" role="img" aria-label="A camera looks at a scale with a few products"></svg><figcaption><b>Our idea: a camera over the self-checkout</b>Every product gets its own turn</figcaption></figure></div>
+<div><span class="tag">My part</span><p>Within 2 years, I set up a team for this project and led it: I hired two engineers, and I built and managed an in-house team of seven annotators. To get data fast, I designed a setup that labels its own photos: put a product on the scale, press one button, and the photo is saved with its name. I also worked on the station itself: the place of the camera and the size of the plate.</p></div>
+<div><span class="tag">Result</span><p>The proof of concept ran in two stores in Israel, up to the point where the shopper gets the result. Correcting the list and paying were planned but not built. During the round where the company raised $10M, I ran the demos for investors.</p></div>
+</div>
+</div></section>
+<section class="band"><div class="in hero"><div><h2>The concept behind it</h2>
+<p>The story above is the real work. Below is a simplified, playful look at the idea behind it: how one camera over a scale can recognize every product. Press Play, or tap a step.</p></div>
+<div class="walk" id="walk"><b id="wt">See how the concept works</b><button id="play"></button><div id="steps"></div>
 <svg id="stage" class="paper" viewBox="0 0 1200 760" role="img" aria-label="Doodle of a self-checkout: a shopper puts a product on a scale, a camera looks from above, and a screen shows the camera picture"></svg>
 <div id="cap"><span id="count"></span><div id="say"></div></div></div>
 <p class="note">Please note: this story is simplified. The details are not exact, and they do not represent the real or final product, algorithm or solution.</p>
 </div></section>
-<section class="band"><div class="in"><h2>Two models, so almost nothing is missed</h2>
+<section class="band mint"><div class="in"><h2>Two models, so almost nothing is missed</h2>
 <p>A missed product is not lost: the scale checks the total weight, and the shopper can still scan a missing item by hand. But every miss causes many problems at the weight check. So the main goal was to find every item, even one that is partly covered.</p>
 <p>A segmentation model marks almost everything, but items that touch become one shape. A detector is careful: what it finds is right, but it can miss an item. Its boxes split the shapes into items. When a part of a shape had no box, it was an item that only the segmentation saw, and we used its cut-out.</p>
 <div class="pair three"><figure><svg id="seg" class="paper" role="img" aria-label="Five products on a scale in three marked shapes: the chocolate and the soda form one shape, the tea and the pasta form another"></svg><figcaption><b>1. Segmentation: 3 shapes</b>It finds every item, but items that touch become one shape</figcaption></figure>
 <figure><svg id="det" class="paper" role="img" aria-label="Five products on a scale, four of them in boxes"></svg><figcaption><b>2. Detector: 4 of 5</b>Every box is right, but the tea has no box</figcaption></figure>
 <figure><svg id="both" class="paper" role="img" aria-label="Four products in boxes, and the tea marked by its shape"></svg><figcaption><b>3. Together: nothing is missed</b>The boxes split the shapes into items. The part with no box is the tea</figcaption></figure></div></div></section>
-<section class="band mint"><div class="in"><h2>Zoom and align, again</h2>
+<section class="band"><div class="in"><h2>Zoom and align, again</h2>
 <p>This is the same idea as in <a href="hair.html">the hair project</a>. People put products on a scale in every direction. So each item is cut out and turned until its long side is horizontal. Then the same product looks the same every time, and it is much easier to compare.</p>
 <div id="poses" class="six"></div><button id="mix">Align them</button></div></section>
-<section class="band"><div class="in"><h2>A new product needs five scans, not a new model</h2>
+<section class="band mint"><div class="in"><h2>A new product needs five scans, not a new model</h2>
 <p>A store has thousands of products, and new ones arrive all the time. So the model does not learn a list of products. It learns how similar two pictures are.</p>
 <p>To add a product, we scanned it five times in different poses and saved the results in a database. And when the camera found an item but did not recognize it, there was an option to scan the item. The scan says what it is, so the database could grow in the store.</p>
-<div id="scans" class="six"></div></div></section>
-<section class="band mint"><div class="in"><h2>We changed the question</h2>
-<p>My first task was a camera over the validation station, where the finished shopping is checked. A colleague and I proposed something else: put the camera over a self-checkout, where every product is seen on its own turn.</p>
-<p>To get data fast, I designed a setup that labels its own photos: put a product on the scale, press one button, and the photo is saved with its name. I also worked on the station itself, such as the place of the camera and the size of the plate. I led a team of two engineers and seven annotators.</p>
-<div class="pair"><figure><svg id="was" class="paper" viewBox="0 0 600 340" role="img" aria-label="A camera looks at a pile of bags and products"></svg><figcaption><b>Before: a camera over the finished shopping</b>Many products hide each other, and you cannot see clearly through the bags</figcaption></figure>
-<figure><svg id="now" class="paper" viewBox="0 0 600 340" role="img" aria-label="A camera looks at a scale with a few products"></svg><figcaption><b>Our idea: a camera over the self-checkout</b>Every product gets its own turn</figcaption></figure></div></div></section>
-<section class="band sun"><div class="in"><h2>How far did it go?</h2>
-<p>It ran as a proof of concept in two stores in Israel, up to the point where the shopper gets the result. The last steps, correcting the list and paying, were planned but not built.</p>
-<p><a href="index.html">Back to the main page: all projects</a></p></div></section>
+<div id="scans" class="six"></div><p><a href="index.html">Back to the main page: all projects</a></p></div></section>
 </main>
 <footer class="band"><div class="in"><small>Every picture here is a doodle that shows the idea. There are no company images, data or real model results. The products and weights are made up.</small></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
-<script src="walk.js"></script>
-<script src="site.js"></script><script src="checkout.js"></script></body></html>
+<script src="walk.js?v=2"></script>
+<script src="site.js?v=2"></script><script src="checkout.js?v=2"></script></body></html>

@@ -44,15 +44,27 @@ small{font-size:15px;color:var(--soft)}
 @media(max-width:379px){#walk #steps{gap:2px}#walk #steps button{font-size:12px}}
 @media(max-width:339px){#walk #steps button{font-size:11px}}
 </style>
-<link rel="stylesheet" href="site.css"></head><body>
+<link rel="stylesheet" href="site.css?v=2"></head><body>
 <header class="band sun" style="padding-bottom:0"><div class="in"><div><b>Vlad Katsman</b> &nbsp;Computer vision projects, in doodles</div>
 <nav><a href="index.html">All projects</a><a href="https://www.linkedin.com/in/katsmanv">LinkedIn</a><a href="mailto:katsmanva@gmail.com">katsmanva@gmail.com</a></nav></div></header>
 <main>
 <section class="band sun"><div class="in hero">
 <div class="intro"><h1>Tag every detail, find a similar product</h1>
-<div><p class="fact">Syte, senior computer vision and deep learning engineer, 2023&#8288;–&#8288;2025. Both models ran for real online stores</p>
-<p>Online stores sell thousands of products: clothes, jewelry and furniture. I worked on two computer vision parts: models that name the details of a product from its photo, and the search for similar products, for example when the product a shopper wants is sold out.</p></div></div>
-<div class="walk" id="walk"><b id="wt">See how it works</b><button id="play"></button><div id="steps"></div>
+<div><p class="fact">Syte, senior computer vision and deep learning engineer, 2023&#8288;–&#8288;2025</p>
+<p>How I made the deployment cycle 4 times shorter, while I built two models for real online stores.</p></div></div>
+<div class="stats"><div><b>4 times shorter</b><span>deployment cycle for a new model</span></div><div><b>5 teams</b><span>now meet twice a cycle, not at every step</span></div><div><b>2 models</b><span>ran in the product for real online stores</span></div></div>
+<div class="story">
+<div><span class="tag">Problem</span><p>A new model went through 8 or 9 steps, and each step had a meeting with all five teams: annotation, training, engineering, product and deployment. Usually only one or two teams had something to deliver. One cycle took about 3 months.</p></div>
+<div><span class="tag">Key decision</span><p>I redesigned the pipeline for training, evaluation and deployment, and we made the decisions scoped: each team decides about its own part. All five teams meet only twice: at the start of the cycle, and before deployment.</p></div>
+<div class="wide"><figure><svg id="meet" class="paper" viewBox="0 0 770 520" role="img" aria-label="First the camera shows Before: five teams sit in 9 meetings, from the start of the cycle on; most of them are asleep, while only one or two teams have something to deliver. A calendar counts the days, and the new model reaches the stores after about 3 months. Then it shows After: all the teams meet on day 1 to start the cycle, three of them meet once in the middle, each team works on its own part, and all of them meet again on day 21 before deployment; the new model reaches the stores after about 3 weeks."></svg></figure>
+<button id="go" style="margin-top:16px;padding:6px 18px">Play</button></div>
+<div><span class="tag">My part</span><p>For the attributes, I re-collected and cleaned the datasets, trained the models and built the tests. For similar products, I built the similarity engine: the encoder that turns a product photo into a point on the map. I also refined its dataset in a few rounds. The recommendation part was not my work.</p></div>
+<div><span class="tag">Result</span><p>Both models ran in the product, for real online stores. One cycle now takes about 3 weeks instead of about 3 months: about 4 times shorter.</p></div>
+</div>
+</div></section>
+<section class="band"><div class="in hero"><div><h2>The concept behind it</h2>
+<p>The story above is the real work. Below is a simplified, playful look at the idea behind the two models: tags from one product photo, and similar products when one is sold out. Press Play, or tap a step.</p></div>
+<div class="walk" id="walk"><b id="wt">See how the concept works</b><button id="play"></button><div id="steps"></div>
 <svg id="stage" class="paper" viewBox="0 0 1200 760" role="img" aria-label="Doodle of an online store page: a photo of a man in a blue checked shirt, jeans and sneakers, and the product name, price and an Add to cart button"></svg>
 <div id="cap"><span id="count"></span><div id="say"></div></div></div>
 <p class="note">Please note: this story is simplified. The details are not exact, and they do not represent the real or final product, algorithm or solution.</p>
@@ -66,18 +78,9 @@ small{font-size:15px;color:var(--soft)}
 <p>This dataset was partly built already. I refined it in a few rounds, to understand what makes a group of products similar, and how much we can trust the marks. Some pairs are clear. For other pairs, the answer depends on the person.</p>
 <div class="pair three"><figure><svg id="pair1" class="paper" viewBox="0 0 600 400" role="img" aria-label="Two green dresses of the same cut, one with flowers and one with dots, marked similar"></svg><figcaption><b>Clear: similar</b>The same cut and color. Only the texture is different</figcaption></figure>
 <figure><svg id="pair2" class="paper" viewBox="0 0 600 400" role="img" aria-label="A green midi dress with short sleeves and a green maxi dress with long sleeves, both with flowers, marked with a question mark"></svg><figcaption><b>Not clear: it depends</b>The same color and pattern, but longer, with long sleeves. Some people say similar, and some do not</figcaption></figure>
-<figure><svg id="pair3" class="paper" viewBox="0 0 600 400" role="img" aria-label="A green midi dress with flowers and a short black dress with no sleeves, marked not similar"></svg><figcaption><b>Clear: not similar</b>Both are dresses, but the length, sleeves, color and pattern are all different</figcaption></figure></div></div></section>
-<section class="band mint"><div class="in"><h2>A new model in 3 weeks, not 3 months</h2>
-<p>Before, a new model went through 8 or 9 steps, and each step had a meeting with all the teams: annotation, training, engineering, product and deployment. They reviewed model results, new annotation classes, new ideas for grouping, and more. Usually only one or two teams had something to deliver or change. One cycle took about 3 months.</p>
-<p>I redesigned the pipeline for training, evaluation and deployment. We also made the decisions scoped: each team decides about its own part. All the teams meet only twice: at the start of the cycle, and before deployment, with all the feedback gathered, to decide: deploy, or start a new cycle. In between, only the teams involved meet. Now one cycle takes about 3 weeks.</p>
-<figure style="margin-top:24px"><svg id="meet" class="paper" viewBox="0 0 770 520" role="img" aria-label="First the camera shows Before: five teams sit in 9 meetings, from the start of the cycle on; most of them are asleep, while only one or two teams have something to deliver. A calendar counts the days, and the new model reaches the stores after about 3 months. Then it shows After: all the teams meet on day 1 to start the cycle, three of them meet once in the middle, each team works on its own part, and all of them meet again on day 21 before deployment; the new model reaches the stores after about 3 weeks."></svg></figure>
-<button id="go" style="margin-top:16px;padding:6px 18px">Play again</button></div></section>
-<section class="band sun"><div class="in"><h2>My part, and how far it went</h2>
-<p>Both models ran in the product, for real online stores.</p>
-<p>For the attributes, I re-collected and cleaned the datasets, trained the models and built the tests. For similar products, my part was the similarity engine: the encoder that turns a product photo into a point on the map. Its dataset was partly built already, and I refined it in a few rounds. The product also had a recommendation part, which was not my work.</p>
-<p><a href="index.html">Back to the main page: all projects</a></p></div></section>
+<figure><svg id="pair3" class="paper" viewBox="0 0 600 400" role="img" aria-label="A green midi dress with flowers and a short black dress with no sleeves, marked not similar"></svg><figcaption><b>Clear: not similar</b>Both are dresses, but the length, sleeves, color and pattern are all different</figcaption></figure></div><p><a href="index.html">Back to the main page: all projects</a></p></div></section>
 </main>
 <footer class="band"><div class="in"><small>Every picture here is a doodle that shows the idea. There are no company images, data or real model results. The products and prices are made up.</small></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
-<script src="walk.js"></script>
-<script src="site.js"></script><script src="syte.js"></script></body></html>
+<script src="walk.js?v=2"></script>
+<script src="site.js?v=2"></script><script src="syte.js?v=2"></script></body></html>
