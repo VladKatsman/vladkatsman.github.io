@@ -1,4 +1,4 @@
-// Home page: the five drawn project cards. Needs rough.js and site.js and portrait.js.
+// Home page: the six drawn project cards. Needs rough.js and site.js and portrait.js.
 {
   let seed = 11;
   const pen = (svg, g = svg) => {
@@ -451,7 +451,8 @@
       d = pen(s),
       INKC = 'var(--ink)',
       MARK = 'var(--mark)',
-      COL = ['#bdf0df', '#ffd53d', '#d9c9ff'],
+      GREEN = '#0a8a56',
+      BELL = '#ffd53d',
       add = (p, t, a) => {
         const n = document.createElementNS(NS, t);
         for (const k in a) n.setAttribute(k, a[k]);
@@ -475,6 +476,14 @@
         stroke: c,
         'stroke-width': w,
         'stroke-linecap': 'round'
+      }),
+      stroke = (p, q, c = INKC, w = 2.6) => add(p, 'path', {
+        d: q,
+        fill: 'none',
+        stroke: c,
+        'stroke-width': w,
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round'
       });
     // a robot as on the AI SOC page: feet at (x, y), s = size (1 = about 150 units tall); one = single strokes
     const robot = (x, y, k, c, one) => {
@@ -521,219 +530,345 @@
         'stroke-linecap': 'round'
       })
     };
-    // the sign on a helper's chest: 0 logs (lines), 1 computer (a screen), 2 paths (dots)
-    const chest = (x, y, k, j) => {
-      const X = v => x + v * k,
-        Y = v => y - v * k;
-      if (j === 0)[0, 1, 2].forEach(r => line(X(-15), Y(67 - r * 11), X(r === 2 ? 6 : 15), Y(67 - r * 11)));
-      if (j === 1) {
-        add(s, 'rect', {
-          x: X(-15),
-          y: Y(72),
-          width: 30 * k,
-          height: 19 * k,
-          rx: 2,
-          fill: '#fff',
-          stroke: INKC,
-          'stroke-width': 2
+    // an alert: a card with a bell and a line of text at (x, y), size k, turned by t degrees; ok = closed, with a green check
+    const alert = (x, y, t, ok, k = .8) => {
+      const g = add(s, 'g', {
+        transform: `translate(${x},${y}) rotate(${t} ${50*k} ${14*k}) scale(${k})`
+      });
+      pen(s, g)('rectangle', [0, 0, 100, 28], {
+        fill: '#fff',
+        strokeWidth: 2
+      });
+      add(g, 'path', {
+        d: 'M11,21q0,-13 7,-13q7,0 7,13l2,2h-18z',
+        fill: BELL,
+        stroke: INKC,
+        'stroke-width': 1.6,
+        'stroke-linejoin': 'round'
+      });
+      add(g, 'rect', {
+        x: 34,
+        y: 10,
+        width: ok ? 38 : 54,
+        height: 8,
+        rx: 4,
+        fill: '#e6e3ea'
+      });
+      if (ok) {
+        add(g, 'circle', {
+          cx: 86,
+          cy: 14,
+          r: 10,
+          fill: GREEN
         });
-        line(X(0), Y(53), X(0), Y(46))
+        stroke(g, 'M81,14l4,4l7,-8', '#fff', 2.6)
       }
-      if (j === 2) {
-        const D = [
-          [-15, 46],
-          [0, 68],
-          [15, 50]
-        ];
-        line(X(D[0][0]), Y(D[0][1]), X(D[1][0]), Y(D[1][1]));
-        line(X(D[1][0]), Y(D[1][1]), X(D[2][0]), Y(D[2][1]));
-        D.forEach(q => add(s, 'circle', {
-          cx: X(q[0]),
-          cy: Y(q[1]),
-          r: 4 * k,
+    };
+    // a person from the waist up: x, y = the bottom middle, k = size; look = tired, or calm with a magnifier
+    const person = (x, y, k, c, look) => {
+      d('path', [`M${x-54*k},${y}C${x-54*k},${y-62*k} ${x+54*k},${y-62*k} ${x+54*k},${y}Z`], {
+        fill: c
+      });
+      const o = [x, y - 92 * k];
+      d('circle', [o[0], o[1], 96 * k], {
+        fill: '#fff'
+      });
+      if (look === 'tired') {
+        // half-closed eyes, a wavy mouth and two drops of sweat
+        for (const e of [-14, 14]) {
+          stroke(s, `M${o[0]+(e-8)*k},${o[1]-6*k}H${o[0]+(e+8)*k}`);
+          stroke(s, `M${o[0]+(e-6)*k},${o[1]+1*k}Q${o[0]+e*k},${o[1]+5*k} ${o[0]+(e+6)*k},${o[1]+1*k}`, '#a7a3ad', 1.8)
+        }
+        stroke(s, `M${o[0]-14*k},${o[1]+20*k}q${7*k},${-6*k} ${14*k},0t${14*k},0`);
+        [[58, -34], [70, -8]].forEach(([u, v]) => d('path', [`M${o[0]+u*k},${o[1]+v*k-10}q7,10 0,15q-7,-5 0,-15Z`], {
+          fill: '#9ad0ff',
+          strokeWidth: 1.8
+        }))
+      } else {
+        for (const e of [-14, 14]) add(s, 'circle', {
+          cx: o[0] + e * k,
+          cy: o[1] - 6 * k,
+          r: 4.4 * k,
           fill: INKC
-        }))
+        });
+        stroke(s, `M${o[0]-12*k},${o[1]+16*k}Q${o[0]},${o[1]+24*k} ${o[0]+12*k},${o[1]+16*k}`);
+        // the magnifier of a deep investigation
+        d('circle', [x + 58 * k, y - 34 * k, 36 * k], {
+          fill: '#fff',
+          strokeWidth: 2.4
+        });
+        line(x + 71 * k, y - 21 * k, x + 86 * k, y - 6 * k, INKC, 4)
       }
     };
-    // the source each helper reads, centered on (x, y): the logs, the computer, the graph of users
-    const icon = (x, y, j, k) => {
-      if (j === 0) {
-        d('rectangle', [x - 16 * k, y - 20 * k, 32 * k, 40 * k], {
-          fill: COL[0],
-          strokeWidth: 2.2
+    // only Tier 1 changes: a band behind its column
+    d('rectangle', [140, 12, 232, 382], {
+      fill: '#fff3c4',
+      stroke: 'none',
+      roughness: .6
+    });
+    word(256, 42, 'Tier 1', 28, INKC);
+    word(560, 36, 'Tier 2 + 3', 28, INKC);
+    word(560, 60, 'investigators', 18, '#4a4650');
+    // one row for each SOC: the pile of alerts, Tier 1, one alert passed on, Tier 2 + 3
+    const DX = [0, 6, -4, 8, -2],
+      DT = [-2, 3, -1, 4, -3];
+    [[214, 'Human', 0], [392, 'AI', 1]].forEach(([y, name, ai]) => {
+      // our solution, the AI SOC row, in a violet frame with a tag; today's Human SOC row is muted
+      if (ai) d('rectangle', [10, 230, 640, 164], {
+        stroke: 'var(--mark2)',
+        strokeWidth: 4.4,
+        roughness: .9
+      });
+      const n0 = s.childNodes.length;
+      word(70, y - 96, name, 28, ai ? 'var(--mark2)' : INKC);
+      word(70, y - 64, 'SOC', 28, ai ? 'var(--mark2)' : INKC);
+      DX.forEach((v, n) => alert(150 + v, y - 30 - 26 * n, DT[n], ai));
+      if (ai) {
+        const K = .78;
+        robot(318, y, K, '#cfe0f5');
+        add(s, 'path', {
+          d: `M318,${y-83*K}l${-17*K},${-9*K}v${18*K}zm0,0l${17*K},${-9*K}v${18*K}z`,
+          fill: 'var(--mark2)',
+          stroke: INKC,
+          'stroke-width': 2,
+          'stroke-linejoin': 'round'
+        })
+      } else person(318, y, .72, '#cfe0f5', 'tired');
+      alert(380, y - 112, -6, 0, .66);
+      stroke(s, `M378,${y-62}H462`, INKC, 3);
+      stroke(s, `M450,${y-71}L463,${y-62}L450,${y-53}`, INKC, 3);
+      person(506, y, .58, '#d9c9ff', 'calm');
+      person(594, y, .58, '#d9c9ff', 'calm');
+      const g = add(s, 'g', ai ? {} : {
+        opacity: .42
+      });
+      [...s.childNodes].slice(n0, -1).forEach(n => g.append(n));
+      if (ai) {
+        const w = 12 * 20 * .6 + 20 * 1.1;
+        add(s, 'rect', {
+          x: 24,
+          y: 216,
+          width: w,
+          height: 30,
+          rx: 8,
+          fill: 'var(--mark2)',
+          stroke: '#fff',
+          'stroke-width': 3
         });
-        [-9, 0, 9].forEach(v => line(x - 9 * k, y + v * k, x + 9 * k, y + v * k))
+        word(24 + w / 2, 238, 'Our solution', 20, '#fff')
       }
-      if (j === 1) {
-        d('rectangle', [x - 22 * k, y - 18 * k, 44 * k, 29 * k], {
-          fill: COL[1],
-          strokeWidth: 2.2
-        });
-        line(x, y + 11 * k, x, y + 18 * k);
-        line(x - 11 * k, y + 19 * k, x + 11 * k, y + 19 * k)
-      }
-      if (j === 2) {
-        const D = [
-          [-18, 12],
-          [-4, -14],
-          [16, 8]
-        ];
-        line(x + D[0][0] * k, y + D[0][1] * k, x + D[1][0] * k, y + D[1][1] * k);
-        line(x + D[1][0] * k, y + D[1][1] * k, x + D[2][0] * k, y + D[2][1] * k);
-        D.forEach(q => d('circle', [x + q[0] * k, y + q[1] * k, 13 * k], {
-          fill: COL[2],
-          strokeWidth: 2
-        }))
-      }
-    };
-    // the alert, top left: a bell and two lines of text
-    d('rectangle', [24, 26, 196, 102], {
-      fill: '#fff',
-      stroke: MARK,
-      strokeWidth: 3.2
-    });
-    const bell = add(s, 'g', {
-      transform: 'translate(5.8,0.6) scale(.7)'
-    });
-    pen(s, bell)('path', ['M52,98Q50,64 70,62Q90,64 88,98L94,104H46Z'], {
-      fill: '#ffd53d',
-      strokeWidth: 3
-    });
-    add(bell, 'circle', {
-      cx: 70,
-      cy: 109,
-      r: 5,
-      fill: INKC
-    });
-    word(84, 74, 'Alert', 28, MARK, 'start');
-    [
-      [94, 160],
-      [110, 112]
-    ].forEach(([y, w]) => add(s, 'rect', {
-      x: 40,
-      y,
-      width: w,
-      height: 9,
-      rx: 4.5,
-      fill: '#e6e3ea'
-    }));
-    // the orchestrator: bow tie, baton, and the alert's signal at its antenna
-    const O = [122, 364],
-      K = 1.3,
-      hand = [O[0] + 46 * K, O[1] - 42 * K];
-    robot(O[0], O[1], K, '#cfe0f5');
-    add(s, 'path', {
-      d: `M${O[0]},${O[1]-83*K}l${-17*K},${-9*K}v${18*K}zm0,0l${17*K},${-9*K}v${18*K}z`,
-      fill: 'var(--mark2)',
-      stroke: INKC,
-      'stroke-width': 2,
-      'stroke-linejoin': 'round'
-    });
-    line(hand[0], hand[1], hand[0] + 34 * K, hand[1] - 44 * K, INKC, 3);
-    add(s, 'circle', {
-      cx: hand[0] + 34 * K,
-      cy: hand[1] - 44 * K,
-      r: 4 * K,
-      fill: '#fff',
-      stroke: INKC,
-      'stroke-width': 2
-    });
-    const A = [O[0], O[1] - 141 * K];
-    for (const r of [20, 32]) {
-      const c = Math.cos(.6) * r,
-        q = Math.sin(.6) * r;
-      add(s, 'path', {
-        d: `M${A[0]-c},${A[1]-q}A${r},${r} 0 0 1 ${A[0]+c},${A[1]-q}`,
+    })
+  }
+  seed = 260; // the SignalPET card has its own hand-drawn lines
+  {
+    const s = $('xray'),
+      d = pen(s),
+      INKC = 'var(--ink)',
+      MARK = 'var(--mark)',
+      MARK2 = 'var(--mark2)',
+      GREEN = '#0a8a56',
+      SOFT = '#4a4650',
+      TAN = '#e8b273',
+      TAN2 = '#b9783f',
+      TAN3 = '#f6dcb4',
+      // X-ray colors, as on the X-ray page
+      FILM = '#1d222c',
+      BODY = '#4a5263',
+      AIR = '#2b313c',
+      ORG = '#7b8597',
+      BONE = '#eef1f6',
+      SPOT = '#d9dee6',
+      add = (p, t, a) => {
+        const n = document.createElementNS(NS, t);
+        for (const k in a) n.setAttribute(k, a[k]);
+        p.append(n);
+        return n
+      },
+      word = (x, y, t, f, c, a = 'middle') => {
+        add(s, 'text', {
+          x,
+          y,
+          'text-anchor': a,
+          style: `font:800 ${f}px "Shantell Sans"`,
+          fill: c
+        }).textContent = t
+      },
+      stroke = (p, q, c = INKC, w = 2.6) => add(p, 'path', {
+        d: q,
         fill: 'none',
-        stroke: MARK,
+        stroke: c,
+        'stroke-width': w,
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round'
+      });
+    // a dog standing, head to the left; its chest shows as an X-ray inside a scan frame
+    d('path', ['M388,262C394,284 398,304 398,326A8,8 0 0 0 414,326C414,302 408,280 400,256Z'], {
+      fill: TAN
+    });
+    [160, 198, 318, 354].forEach(x => d('path', [`M${x-13},262V350A13,13 0 0 0 ${x+13},350V262Z`], {
+      fill: TAN
+    }));
+    d('ellipse', [258, 236, 300, 140], {
+      fill: TAN,
+      stroke: 'none'
+    });
+    d('ellipse', [372, 206, 52, 30], {
+      fill: TAN2,
+      stroke: 'none'
+    });
+    const clip = add(add(s, 'defs', {}), 'clipPath', {
+      id: 'xcard'
+    });
+    add(clip, 'ellipse', {
+      cx: 258,
+      cy: 236,
+      rx: 150,
+      ry: 70
+    });
+    const x = add(s, 'g', {
+      'clip-path': 'url(#xcard)'
+    });
+    add(x, 'rect', {
+      x: 168,
+      y: 150,
+      width: 170,
+      height: 170,
+      fill: BODY
+    });
+    add(x, 'ellipse', {
+      cx: 262,
+      cy: 232,
+      rx: 72,
+      ry: 44,
+      fill: AIR
+    });
+    add(x, 'ellipse', {
+      cx: 218,
+      cy: 252,
+      rx: 32,
+      ry: 38,
+      fill: ORG,
+      transform: 'rotate(-20 218 252)'
+    });
+    for (let i = 0; i < 7; i++) {
+      const x0 = 186 + i * 24;
+      add(x, 'path', {
+        d: `M${x0},186C${x0+10},228 ${x0-4},262 ${x0-22},300`,
+        fill: 'none',
+        stroke: BONE,
         'stroke-width': 3,
+        'stroke-opacity': .6,
         'stroke-linecap': 'round'
       })
     }
-    // three helpers, each with its source above it
-    [290, 366, 442].forEach((x, j) => {
-      robot(x, 364, .62, COL[j], 1);
-      chest(x, 364, .62, j);
-      icon(x, 240, j, .85)
+    for (let v = 170; v < 340; v += 22) add(x, 'rect', {
+      x: v,
+      y: 176,
+      width: 17,
+      height: 11,
+      rx: 3,
+      fill: BONE,
+      opacity: .92
     });
-    // the verdict: true positive, high, three findings
-    d('rectangle', [252, 24, 384, 166], {
-      fill: '#fff'
+    add(x, 'circle', {
+      cx: 292,
+      cy: 222,
+      r: 12,
+      fill: SPOT,
+      opacity: .3
     });
-    word(274, 62, 'Verdict', 25, INKC, 'start');
-    const st = add(s, 'g', {
-      transform: 'rotate(-3 392 99)'
+    add(x, 'circle', {
+      cx: 292,
+      cy: 222,
+      r: 7,
+      fill: SPOT
     });
-    pen(s, st)('rectangle', [274, 76, 236, 46], {
+    d('ellipse', [258, 236, 300, 140]);
+    // the head, over the front of the body
+    d('circle', [118, 158, 104], {
+      fill: TAN
+    });
+    d('path', ['M120,106C160,104 172,146 166,190C162,206 142,204 140,188C136,160 124,130 120,106Z'], {
+      fill: TAN2
+    });
+    d('ellipse', [72, 176, 76, 50], {
+      fill: TAN3
+    });
+    add(s, 'ellipse', {
+      cx: 38,
+      cy: 166,
+      rx: 10,
+      ry: 8,
+      fill: INKC
+    });
+    add(s, 'circle', {
+      cx: 98,
+      cy: 148,
+      r: 5,
+      fill: INKC
+    });
+    stroke(s, 'M44,186Q58,192 70,184');
+    // the scan frame, the circled spot and its name
+    [[160, 142, 1, 1], [346, 142, -1, 1], [160, 330, 1, -1], [346, 330, -1, -1]].forEach(([u, v, a, b]) => stroke(s, `M${u},${v+24*b}V${v}H${u+24*a}`, MARK2, 4.4));
+    d('circle', [292, 222, 46], {
       stroke: MARK,
-      strokeWidth: 3.2
+      strokeWidth: 3.6,
+      roughness: .8
     });
-    add(st, 'text', {
-      x: 392,
-      y: 108,
-      'text-anchor': 'middle',
-      style: 'font:800 23px "Shantell Sans"',
-      fill: MARK
-    }).textContent = 'TRUE POSITIVE';
-    const hw = 4 * 19 * .6 + 19 * 1.1;
+    add(s, 'line', {
+      x1: 300,
+      y1: 104,
+      x2: 294,
+      y2: 198,
+      stroke: MARK,
+      'stroke-width': 3
+    });
+    const pw = 9 * 21 * .6 + 21 * 1.1;
     add(s, 'rect', {
-      x: 574 - hw / 2,
-      y: 108 - 19 * 1.1,
-      width: hw,
-      height: 19 * 1.5,
-      rx: 19 * .3,
+      x: 318 - pw / 2,
+      y: 96 - 21 * 1.1,
+      width: pw,
+      height: 21 * 1.5,
+      rx: 21 * .3,
       fill: MARK,
       stroke: '#fff',
       'stroke-width': 3
     });
-    word(574, 108, 'high', 19, '#fff');
-    [0, 1, 2].forEach(j => {
-      const y = 144 + 16 * j;
-      add(s, 'rect', {
-        x: 298,
-        y: y - 4.5,
-        width: 250 - 50 * j,
-        height: 9,
-        rx: 4.5,
-        fill: '#e6e3ea'
-      });
-      add(s, 'circle', {
-        cx: 284,
-        cy: y,
-        r: 6,
-        fill: COL[j],
-        stroke: INKC,
-        'stroke-width': 1.6
-      })
+    word(318, 96, 'Lung mass', 21, '#fff');
+    // the decision: if sure, the AI finishes the study; if not, a human specialist reads it
+    stroke(s, 'M416,230C436,226 436,152 452,150', INKC, 3);
+    stroke(s, 'M440,142L453,150L441,159', INKC, 3);
+    stroke(s, 'M416,246C436,250 436,272 452,274', INKC, 3);
+    stroke(s, 'M440,266L453,274L441,283', INKC, 3);
+    d('rectangle', [458, 108, 186, 84], {
+      fill: '#d8f5e6',
+      stroke: GREEN,
+      strokeWidth: 3
     });
-    // the ticket for an analyst and the audit log; an arrow from the verdict to the ticket
-    line(571, 194, 571, 208, MARK, 3);
-    add(s, 'path', {
-      d: 'M564,201L571,210L578,201',
-      fill: 'none',
-      stroke: MARK,
-      'stroke-width': 3,
-      'stroke-linecap': 'round',
-      'stroke-linejoin': 'round'
+    add(s, 'circle', {
+      cx: 486,
+      cy: 150,
+      r: 17,
+      fill: GREEN
     });
-    d('rectangle', [506, 214, 130, 66], {
-      fill: '#fbdcd3'
+    stroke(s, 'M478,150l6,7l11,-13', '#fff', 4);
+    word(512, 140, 'if sure', 19, SOFT, 'start');
+    word(512, 170, 'Done by AI', 21, GREEN, 'start');
+    d('rectangle', [458, 222, 186, 104], {
+      fill: '#efe6ff',
+      stroke: MARK2,
+      strokeWidth: 3
     });
-    word(571, 256, 'ticket', 24, MARK);
-    d('rectangle', [506, 294, 130, 74], {
-      fill: '#fffbe8'
+    d('path', ['M470,308C470,290 502,290 502,308Z'], {
+      fill: '#d9c9ff',
+      strokeWidth: 2
     });
-    [
-      [312, 98],
-      [328, 84],
-      [344, 70]
-    ].forEach(([y, w]) => add(s, 'rect', {
-      x: 520,
-      y: y - 4,
-      width: w,
-      height: 8,
-      rx: 4,
-      fill: '#e6e3ea'
-    }))
+    d('circle', [486, 274, 24], {
+      fill: '#fff',
+      strokeWidth: 2
+    });
+    word(512, 250, 'if not sure', 19, SOFT, 'start');
+    word(512, 278, 'Human', 21, INKC, 'start');
+    word(512, 304, 'specialist', 21, INKC, 'start')
   }
 }
