@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI agents take the first look at security alerts</title>
+<meta name="claude:search" content="A portfolio page that explains an AI agents project for a security team with hand-drawn doodles. The visitor steps through one security alert: a robot orchestrator reads it and sends three small robot sub-agents to the logs, to the computer and to a graph of attack paths; they bring back their findings, the orchestrator gives a verdict and the alert becomes a ticket for an analyst, with a line in the audit log. Bright yellow, marker-style lettering.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17102c);--ink:light-dark(#1b1b1f,#f6f1ff);--sun:light-dark(#ffd53d,#33235f);--mint:light-dark(#bdf0df,#173f45);--soft:light-dark(#4a4650,#cdc3e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Shantell Sans","Comic Sans MS",cursive,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,44px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.sun{background:var(--sun)}.mint{background:var(--mint)}
+header .in{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between}
+header b{font-size:22px;font-weight:800}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:4px}
+nav{display:flex;flex-wrap:wrap;gap:0 20px}nav a{padding-block:10px}
+h1,h2{font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(28px,3.4vw,40px)}
+p{margin:12px 0 0;max-width:62ch}
+.hero{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.paper{background:#fff;border:3px solid var(--ink);border-radius:14px 18px 12px 20px/18px 12px 20px 14px;display:block;width:100%;color:var(--ink)}
+button{font:inherit;font-weight:600;font-size:16px;line-height:1.2;color:var(--ink);background:none;border:3px solid var(--ink);border-radius:12px 16px 11px 15px;min-height:46px;padding:6px 2px;cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--main);outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pair{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:24px;max-width:1100px}
+figure{margin:0}figcaption{margin-top:10px}figcaption b{font-size:21px;display:block;line-height:1.2}
+.fact{font-weight:600;color:var(--soft);margin-top:10px}
+small{font-size:15px;color:var(--soft)}
+@media(max-width:379px){#walk #steps{gap:2px}#walk #steps button{font-size:12px}}
+@media(max-width:339px){#walk #steps button{font-size:11px}}
+</style>
+<link rel="stylesheet" href="site.css"></head><body>
+<header class="band sun" style="padding-bottom:0"><div class="in"><div><b>Vlad Katsman</b> &nbsp;AI and computer vision projects, in doodles</div>
+<nav><a href="index.html">All projects</a><a href="https://www.linkedin.com/in/katsmanv">LinkedIn</a><a href="mailto:katsmanva@gmail.com">katsmanva@gmail.com</a></nav></div></header>
+<main>
+<section class="band sun"><div class="in hero">
+<div class="intro"><h1>AI agents take the first look at security alerts</h1>
+<div><p class="fact">AI SOC, a side project with a partner, 2026. A prototype, tried on test alerts</p>
+<p>A security operations center (SOC) watches the computers of its client companies. Every computer, server and firewall sends its logs to one place, and detection rules raise alerts. Many alerts are harmless, but an analyst has to check each one. I built the triage harness: a team of AI agents that checks the alert first, so the analyst gets only the alerts that need a person.</p></div></div>
+<div class="walk" id="walk"><b id="wt">See how it works</b><button id="play"></button><div id="steps"></div>
+<svg id="stage" class="paper" viewBox="0 0 1200 760" role="img" aria-label="Doodle of an alert card, a robot orchestrator with a baton, three small robot sub-agents and three sources of facts: logs, the computer, and a graph of attack paths. The sub-agents bring back findings, the orchestrator gives a verdict, and the alert becomes a ticket with a line in the audit log"></svg>
+<div id="cap"><span id="count"></span><div id="say"></div></div></div>
+<p class="note">Please note: this story is simplified. The details are not exact, and they do not represent the real or final product, algorithm or solution.</p>
+</div></section>
+<section class="band mint"><div class="in"><h2>Same alert, two answers</h2>
+<p>The same detection rule fires for an attack and for a normal IT job. The alert alone does not tell them apart. The facts that the sub-agents bring back do.</p>
+<div class="pair"><figure><svg id="fp" class="paper" viewBox="0 0 600 420" role="img" aria-label="An alert, PowerShell ran a hidden command on a backup server. Findings: a nightly backup task started it, it is a known IT script, and there is no new path to the admins. Stamp: closed, false positive"></svg><figcaption><b>A normal job: closed</b>A nightly backup task runs the same command. The harness closes the alert and writes down why.</figcaption></figure>
+<figure><svg id="tp" class="paper" viewBox="0 0 600 420" role="img" aria-label="An alert, PowerShell ran a hidden command on the laptop PC-17. Findings: a file from an email started it, a new startup item appeared after it, and the user is 4 steps from the admin group. Stamp: ticket, true positive"></svg><figcaption><b>An attack: a ticket</b>The same rule, but a file from an email started it. The harness opens a ticket for an analyst.</figcaption></figure></div></div></section>
+<section class="band sun"><div class="in"><h2>My part, and how far it went</h2>
+<div class="pair"><figure><svg id="data" class="paper" viewBox="0 0 600 340" role="img" aria-label="Computers, servers and a firewall send their facts to three places: the logs, a tool on each computer, and a graph of users and computers"></svg><figcaption><b>My partner: the data side</b>The logs of every computer, server and firewall, a tool on each computer, and the graph of users, groups and computers.</figcaption></figure>
+<figure><svg id="mine" class="paper" viewBox="0 0 600 340" role="img" aria-label="The robot orchestrator with its three sub-agents, a verdict card, a ticket and the audit log"></svg><figcaption><b>Me: the triage harness</b>The orchestrator and its three sub-agents, the verdict, the ticket or close step, and the audit log. The agents run on Claude.</figcaption></figure></div>
+<p>It is a prototype. It ran on test alerts, not on the live alerts of a client.</p>
+<p><a href="index.html">Back to the main page: all projects</a></p></div></section>
+</main>
+<footer class="band"><div class="in"><small>Every picture here is a doodle that shows the idea. There are no client data, logs or real results. The names, computers and alerts are made up.</small></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script src="walk.js"></script>
+<script src="site.js"></script><script src="soc.js"></script></body></html>
