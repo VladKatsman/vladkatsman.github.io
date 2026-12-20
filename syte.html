@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tag every detail, find a similar product</title>
-<meta name="claude:search" content="A portfolio page that explains a computer vision project for online stores with hand-drawn doodles. The visitor steps through a drawn store page: a detector finds a shirt, jeans and shoes, the shirt is cut out and turned upright, tags pop up, and the shirt lands on a map of similar products. A playground lets the visitor set the tags of a shirt, jeans, a dress, jewelry or a sofa and see the doodle change. Bright yellow, marker-style lettering.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;600;800&display=swap">
+<title>Vlad Katsman: tag every detail, find a similar product</title>
+<meta name="claude:search" content="A portfolio page that explains a computer vision project for online stores with hand-drawn doodles. The visitor steps through a drawn store page: a detector finds a shirt, jeans and shoes, the shirt is cut out and turned upright, tags pop up, and the shirt lands on a map of similar products. A playground lets the visitor set the tags of a shirt, jeans, a dress, jewelry or a sofa and see the doodle change. Bright yellow, plain text with marker-style drawings.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Inter+Tight:wght@700;800&family=Shantell+Sans:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17102c);--ink:light-dark(#1b1b1f,#f6f1ff);--sun:light-dark(#ffd53d,#33235f);--mint:light-dark(#bdf0df,#173f45);--soft:light-dark(#4a4650,#cdc3e6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Shantell Sans","Comic Sans MS",cursive,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(20px,3vw,44px);padding-inline:max(5vw,16px)}
 .in{max-width:1240px;margin:auto}
 .sun{background:var(--sun)}.mint{background:var(--mint)}
@@ -44,22 +44,22 @@ small{font-size:15px;color:var(--soft)}
 @media(max-width:379px){#walk #steps{gap:2px}#walk #steps button{font-size:12px}}
 @media(max-width:339px){#walk #steps button{font-size:11px}}
 </style>
-<link rel="stylesheet" href="site.css?v=2"></head><body>
-<header class="band sun" style="padding-bottom:0"><div class="in"><div><b>Vlad Katsman</b> &nbsp;Computer vision projects, in doodles</div>
+<link rel="stylesheet" href="site.css?v=3"></head><body>
+<header class="band sun" style="padding-bottom:0"><div class="in"><div><b>Vlad Katsman</b> &nbsp;AI and computer vision projects, in doodles</div>
 <nav><a href="index.html">All projects</a><a href="https://www.linkedin.com/in/katsmanv">LinkedIn</a><a href="mailto:katsmanva@gmail.com">katsmanva@gmail.com</a></nav></div></header>
 <main>
 <section class="band sun"><div class="in hero">
 <div class="intro"><h1>Tag every detail, find a similar product</h1>
 <div><p class="fact">Syte, senior computer vision and deep learning engineer, 2023&#8288;–&#8288;2025</p>
-<p>How I made the deployment cycle 4 times shorter, while I built two models for real online stores.</p></div></div>
-<div class="stats"><div><b>4 times shorter</b><span>deployment cycle for a new model</span></div><div><b>5 teams</b><span>now meet twice a cycle, not at every step</span></div><div><b>2 models</b><span>ran in the product for real online stores</span></div></div>
+<p>How each team got to decide about its own part, so new models reached stores much sooner.</p></div></div>
+<div class="stats"><div><b>4 times shorter</b><span>deployment cycle for a new model</span></div><div><b>2 meetings, not 8 or 9</b><span>with all five teams, in one cycle</span></div><div><b>In the product</b><span>both of my models, for real online stores</span></div></div>
 <div class="story">
 <div><span class="tag">Problem</span><p>A new model went through 8 or 9 steps, and each step had a meeting with all five teams: annotation, training, engineering, product and deployment. Usually only one or two teams had something to deliver. One cycle took about 3 months.</p></div>
 <div><span class="tag">Key decision</span><p>I redesigned the pipeline for training, evaluation and deployment, and we made the decisions scoped: each team decides about its own part. All five teams meet only twice: at the start of the cycle, and before deployment.</p></div>
 <div class="wide"><figure><svg id="meet" class="paper" viewBox="0 0 770 520" role="img" aria-label="First the camera shows Before: five teams sit in 9 meetings, from the start of the cycle on; most of them are asleep, while only one or two teams have something to deliver. A calendar counts the days, and the new model reaches the stores after about 3 months. Then it shows After: all the teams meet on day 1 to start the cycle, three of them meet once in the middle, each team works on its own part, and all of them meet again on day 21 before deployment; the new model reaches the stores after about 3 weeks."></svg></figure>
 <button id="go" style="margin-top:16px;padding:6px 18px">Play</button></div>
 <div><span class="tag">My part</span><p>For the attributes, I re-collected and cleaned the datasets, trained the models and built the tests. For similar products, I built the similarity engine: the encoder that turns a product photo into a point on the map. I also refined its dataset in a few rounds. The recommendation part was not my work.</p></div>
-<div><span class="tag">Result</span><p>Both models ran in the product, for real online stores. One cycle now takes about 3 weeks instead of about 3 months: about 4 times shorter.</p></div>
+<div><span class="tag">Result</span><p>One cycle now takes about 3 weeks instead of about 3 months.</p></div>
 </div>
 </div></section>
 <section class="band"><div class="in hero"><div><h2>The concept behind it</h2>

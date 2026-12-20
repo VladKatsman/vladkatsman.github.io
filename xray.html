@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>An AI that reads pet X-rays</title>
-<meta name="claude:search" content="A portfolio page that explains a veterinary X-ray AI vision with hand-drawn doodles. The visitor steps through one story: a dog is sick and coughs at home, the vet takes X-rays of it on the X-ray table, and the X-rays of the visit go into one folder, the study, which goes to SignalPET. Then five X-rays arrive turned and mirrored, are turned upright, the neck, chest and belly are colored, a close-up of the lungs shows a small spot, one chest model reads all chest findings and circles the spot, the side view and the view from above give the spot one address, and the AI either finishes the study by itself or sends it to a human specialist. Bright yellow, marker-style lettering.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;600;800&display=swap">
+<title>Vlad Katsman: an AI that reads pet X-rays</title>
+<meta name="claude:search" content="A portfolio page that explains a veterinary X-ray AI design with hand-drawn doodles. The visitor steps through one story: a dog is sick and coughs at home, the vet takes X-rays of it on the X-ray table, and the X-rays of the visit go into one folder, the study, which goes to SignalPET. Then five X-rays arrive turned and mirrored, are turned upright, the neck, chest and belly are colored, a close-up of the lungs shows a small spot, one chest model reads all chest findings and circles the spot, the side view and the view from above give the spot one address, and the AI either finishes the study by itself or sends it to a human specialist. Bright yellow, plain text with marker-style drawings.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Inter+Tight:wght@700;800&family=Shantell+Sans:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17102c);--ink:light-dark(#1b1b1f,#f6f1ff);--sun:light-dark(#ffd53d,#33235f);--mint:light-dark(#bdf0df,#173f45);--soft:light-dark(#4a4650,#cdc3e6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Shantell Sans","Comic Sans MS",cursive,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(20px,3vw,44px);padding-inline:max(5vw,16px)}
 .in{max-width:1240px;margin:auto}
 .sun{background:var(--sun)}.mint{background:var(--mint)}
@@ -33,18 +33,18 @@ small{font-size:15px;color:var(--soft)}
 @media(max-width:379px){#walk #steps{gap:2px}#walk #steps button{font-size:12px}}
 @media(max-width:339px){#walk #steps button{font-size:11px}}
 </style>
-<link rel="stylesheet" href="site.css?v=2"></head><body>
+<link rel="stylesheet" href="site.css?v=3"></head><body>
 <header class="band sun" style="padding-bottom:0"><div class="in"><div><b>Vlad Katsman</b> &nbsp;AI and computer vision projects, in doodles</div>
 <nav><a href="index.html">All projects</a><a href="https://www.linkedin.com/in/katsmanv">LinkedIn</a><a href="mailto:katsmanva@gmail.com">katsmanva@gmail.com</a></nav></div></header>
 <main>
 <section class="band sun"><div class="in hero">
 <div class="intro"><h1>An AI that reads pet X-rays</h1>
 <div><p class="fact">SignalPET, senior data scientist, 2025&#8288;–&#8288;2026</p>
-<p>How one model for each body region can halve the cases a human specialist must read.</p></div></div>
-<div class="stats"><div><b>Cut in half</b><span>human involvement, for several findings</span></div><div><b>10 of 27</b><span>new models that my release check said yes to</span></div><div><b>All parts</b><span>of the design: I proposed it and built them</span></div></div>
+<p>How one model for each body region, instead of one for each finding, saves the time of human specialists.</p></div></div>
+<div class="stats"><div><b>Cut in half</b><span>human involvement, for several findings</span></div><div><b>10 of 27</b><span>new models that my release check said yes to</span></div><div><b>Idea to code</b><span>I proposed the design and built every model in it</span></div></div>
 <div class="story">
-<div><span class="tag">Problem</span><p>Vets send X-rays, and an AI checks every study. When it is not sure, a human specialist reads the study, and that time is the slow and costly part.</p><figure><svg id="today" class="paper" viewBox="0 0 600 420" role="img" aria-label="One whole X-ray goes to six separate models: lung mass, big heart, fluid in the chest, swallowed object, blocked gut, and many more"></svg><figcaption><b>Today: a model for each finding</b>Almost every finding has its own model. Each one reads the whole image, learns the anatomy from zero, and knows only its own finding.</figcaption></figure></div>
-<div><span class="tag">Key decision</span><p>One model for each body region, not one for each finding. Every image is prepared once: turned upright, its regions found, close-ups made.</p><figure><svg id="vision" class="paper" viewBox="0 0 600 420" role="img" aria-label="One X-ray is prepared once: turned upright, its regions found, close-ups made. Then three models read it: a neck model, a chest model and a belly model, each with its own list of findings"></svg><figcaption><b>The vision: prepare once, one model for each region</b>Every image is prepared once. Then one model reads all findings of its region, so it learns how look-alikes differ, like a feeding tube and a swallowed object.</figcaption></figure></div>
+<div><span class="tag">Problem</span><p>Vets send X-rays, and an AI checks every study. When it is not sure, a human specialist reads the study, and that time is the slow and costly part.</p><figure><svg id="today" class="paper" viewBox="0 0 600 420" role="img" aria-label="One whole X-ray goes to six separate models: lung mass, big heart, fluid in the chest, swallowed object, blocked gut, and many more"></svg><figcaption><b>The starting point: a model for each finding</b>Almost every finding has its own model. Each one reads the whole image, learns the anatomy from zero, and knows only its own finding.</figcaption></figure></div>
+<div><span class="tag">Key decision</span><p>One model for each body region, not one for each finding. Every image is prepared once: turned upright, its regions found, close-ups made.</p><figure><svg id="vision" class="paper" viewBox="0 0 600 420" role="img" aria-label="One X-ray is prepared once: turned upright, its regions found, close-ups made. Then three models read it: a neck model, a chest model and a belly model, each with its own list of findings"></svg><figcaption><b>My design: prepare once, one model for each region</b>Every image is prepared once. Then one model reads all findings of its region, so it learns how look-alikes differ, like a feeding tube and a swallowed object.</figcaption></figure></div>
 <div><span class="tag">My part</span><p>I proposed this design in spring 2026 and built all of its parts: the new upright model, the body-region model, the lung and heart models for the close-ups, the region models for the neck, the chest and the belly, and the side-letter and vertebra detectors. I also built the release check.</p></div>
 <div><span class="tag">Result</span><p>For several findings, a human specialist must read only half as many cases, measured on real studies from clinics. Before a new model goes live, my release check asks if it is at least as safe as the live model and saves specialist time. It said yes only 10 times out of 27, so release work went only where a new model paid back.</p></div>
 </div>

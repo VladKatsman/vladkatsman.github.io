@@ -46,3 +46,6 @@ header.band{padding-top:22px}section.band:first-of-type{padding-top:18px}
 .story>.wide{grid-column:1/-1;grid-row:auto;display:block;margin-top:26px}.story>.wide>p{max-width:none;margin-top:0}.story .wide .pair{margin-top:14px}
 .story .duo{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:16px;width:100%;align-self:start}.story .duo figure{padding-top:0}.story .duo figcaption b{font-size:17px}
 @media(max-width:559px){.story .duo{grid-template-columns:minmax(0,1fr)}}
+
+/* Plain type for the text, handwriting kept for the drawings */
+h1,h2,h3,header b,.stats b,.proof b,.punch,#wt,#say h3,#n{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.01em}svg text{font-family:"Shantell Sans","Comic Sans MS",cursive}

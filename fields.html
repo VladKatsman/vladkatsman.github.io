@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Farm fields from space</title>
-<meta name="claude:search" content="A portfolio page that explains a computer vision project with hand-drawn doodles. The visitor steps through a drawn satellite view of farmland: pick an area, cut it into overlapping tiles, watch the model read one tile, join the tiles, split two joined fields with a slider, put the borders back on the map, and see why: the sensor data stays only where something grows. Bright yellow, marker-style lettering, interactive explainer.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;600;800&display=swap">
+<title>Vlad Katsman: farm fields from space</title>
+<meta name="claude:search" content="A portfolio page that explains a computer vision project with hand-drawn doodles. The visitor steps through a drawn satellite view of farmland: pick an area, cut it into overlapping tiles, watch the model read one tile, join the tiles, split two joined fields with a slider, put the borders back on the map, and see why: the sensor data stays only where something grows. Bright yellow, plain text with marker-style drawings, interactive explainer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Inter+Tight:wght@700;800&family=Shantell+Sans:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17102c);--ink:light-dark(#1b1b1f,#f6f1ff);--sun:light-dark(#ffd53d,#33235f);--mint:light-dark(#bdf0df,#173f45);--beige:light-dark(#dacab2,#3b322a);--soft:light-dark(#4a4650,#cdc3e6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Shantell Sans","Comic Sans MS",cursive,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(20px,3vw,44px);padding-inline:max(5vw,16px)}
 .in{max-width:1240px;margin:auto}
 .sun{background:var(--sun)}.mint{background:var(--mint)}.beige{background:var(--beige)}#all,#only{background:#e9dfcf}
@@ -33,19 +33,19 @@ small{font-size:15px;color:var(--soft)}
 
 @media (max-width:379px){#walk #steps{gap:2px}#walk #steps button{font-size:11.5px}}@media (max-width:339px){#walk #steps{gap:1px;padding:0 4px 5px}#walk #steps button{font-size:11px}}  /* 7 steps fit a 320 px phone */
 </style>
-<link rel="stylesheet" href="site.css?v=2"></head><body>
-<header class="band sun" style="padding-bottom:0"><div class="in"><div><b>Vlad Katsman</b> &nbsp;Computer vision projects, in doodles</div>
+<link rel="stylesheet" href="site.css?v=3"></head><body>
+<header class="band sun" style="padding-bottom:0"><div class="in"><div><b>Vlad Katsman</b> &nbsp;AI and computer vision projects, in doodles</div>
 <nav><a href="index.html">All projects</a><a href="https://www.linkedin.com/in/katsmanv">LinkedIn</a><a href="mailto:katsmanva@gmail.com">katsmanva@gmail.com</a></nav></div></header>
 <main>
 <section class="band sun"><div class="in hero">
 <div class="intro"><h1>Find farm fields from space</h1>
 <div><p class="fact">Ricult, computer vision engineer, 2019. Proof of concept</p>
-<p>How my own idea turned satellite images into field borders, from the first KPI to map coordinates.</p></div></div>
-<div class="stats"><div><b>My idea</b><span>I suggested this project to the company</span></div><div><b>End to end</b><span>KPIs, annotations, the model and map coordinates</span></div></div>
+<p>How one extra answer, the border line, made the model find the fields one by one.</p></div></div>
+<div class="stats"><div><b>My idea, end to end</b><span>I suggested the project and did every part</span></div><div><b>Image in, map out</b><span>field borders with map coordinates</span></div></div>
 <div class="story">
 <div><span class="tag">Problem</span><p>Ricult had an algorithm that predicts the growing conditions on a farm from satellite sensor data. It needs to know where the farm land is, and borders drawn by hand are hard to get.</p><div class="duo"><figure><svg id="all" class="paper" role="img" aria-label="Dots of sensor data over the whole area"></svg><figcaption><b>Sensor data for the whole area</b>The road, the river and the houses are in it too</figcaption></figure><figure><svg id="only" class="paper" role="img" aria-label="Dots of sensor data only inside the fields"></svg><figcaption><b>Sensor data for the fields</b>Only the places where something grows</figcaption></figure></div></div>
 <div><span class="tag">Key decision</span><p>Add a third answer to field and not field: the border line around each field. Neighbors no longer melt into one big shape, and the model finds the fields one by one.</p><div class="duo"><figure><svg id="melt" class="paper" role="img" aria-label="Four fields marked as one big shape"></svg><figcaption><b>Field or not field</b>One big shape</figcaption></figure><figure><svg id="ring" class="paper" role="img" aria-label="Four fields, each with a border line around it"></svg><figcaption><b>With the border line</b>Four separate fields</figcaption></figure></div></div>
-<div><span class="tag">My part</span><p>I suggested this project and did it end to end: the idea, the KPIs, the annotations, the work with people in the field, the model, and the way back to map coordinates.</p></div>
+<div><span class="tag">My part</span><p>Every part was mine: the idea, the KPIs, the annotations, the work with people in the field, the model, and the way back to map coordinates.</p></div>
 <div><span class="tag">Result</span><p>A working proof of concept: a satellite image goes in, and field borders with map coordinates come out.</p></div>
 </div>
 </div></section>
