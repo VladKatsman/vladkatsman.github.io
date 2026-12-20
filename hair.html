@@ -34,7 +34,7 @@ h3{font-size:27px;font-weight:800;line-height:1.15;margin:36px 0 0}
 @media(max-width:700px){#heads{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){#heads g{transition:none}}
 </style>
-<link rel="stylesheet" href="site.css?v=3"></head><body>
+<link rel="stylesheet" href="site.css?v=4"></head><body>
 <header class="band sun" style="padding-bottom:0"><div class="in"><div><b>Vlad Katsman</b> &nbsp;AI and computer vision projects, in doodles</div>
 <nav><a href="index.html">All projects</a><a href="https://www.linkedin.com/in/katsmanv">LinkedIn</a><a href="mailto:katsmanva@gmail.com">katsmanva@gmail.com</a></nav></div></header>
 <main>
@@ -42,7 +42,7 @@ h3{font-size:27px;font-weight:800;line-height:1.15;margin:36px 0 0}
 <div class="intro"><h1>Change the hair color, and nothing else</h1>
 <div><p class="fact">DeepNan, applied researcher, 2018&#8288;–&#8288;2019. Proof of concept</p>
 <p>How teaching a model faces made it find hair better.</p></div></div>
-<div class="stats"><div><b>About 1,000</b><span>photos where I marked the face by hand</span></div><div><b>Better outline</b><span>pixel by pixel, and to the people who compared</span></div></div>
+<div class="stats"><div><b>Better UX</b><span>more hair detail, and the skin is not touched</span></div></div>
 <div class="story">
 <div><span class="tag">Problem</span><p>Show a person with a new hair color. The hard part is to find every bit of hair and leave the skin alone. An open set with only the hair marked gave a coarse outline.</p><figure><svg id="bad" class="paper" viewBox="-210 -128 430 300" role="img" aria-label="Drawn head with a coarse, blocky hair area that misses the edges"></svg><figcaption><b>Trained on hair only</b>A coarse outline</figcaption></figure></div>
 <div><span class="tag">Key decision</span><p>Teach the model faces too. I marked the face in all of its about 1,000 photos by hand, and mixed them with about 2,900 photos from another open set.</p><figure><svg id="good" class="paper" viewBox="-210 -128 430 300" role="img" aria-label="Drawn head with a hair area that follows the hair exactly"></svg><figcaption><b>Trained on hair and face</b>An outline that follows the hair</figcaption></figure></div>

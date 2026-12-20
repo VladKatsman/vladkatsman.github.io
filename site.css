@@ -38,7 +38,7 @@ header.band{padding-top:22px}section.band:first-of-type{padding-top:18px}
 /* the value story at the top of a project page: number tiles, then Problem, Key decision, My part, Result */
 .stats{display:grid;gap:14px 18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin-top:6px}
 .stats>div{background:var(--bg);border:3px solid var(--ink);border-radius:14px 18px 12px 20px/18px 12px 20px 14px;padding:12px 16px 14px}
-.stats b{display:block;font-size:clamp(26px,2.6vw,34px);font-weight:800;line-height:1.1}.stats span{display:block;margin-top:4px;font-weight:600;color:var(--soft);line-height:1.35}
+.stats b{display:block;font-size:clamp(22px,2.1vw,28px);font-weight:800;line-height:1.12;text-wrap:balance}.stats span{display:block;margin-top:4px;font-weight:600;color:var(--soft);line-height:1.35}
 .story{display:grid;gap:0 44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:0}
 .story>div{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0;justify-items:start;align-content:start}.story p{max-width:none;margin-top:8px}
 .story .tag{margin-top:30px;font-size:15px;font-weight:800;color:#fff;background:var(--mark2);padding:3px 12px;border-radius:9px 12px 8px 11px}
@@ -48,4 +48,4 @@ header.band{padding-top:22px}section.band:first-of-type{padding-top:18px}
 @media(max-width:559px){.story .duo{grid-template-columns:minmax(0,1fr)}}
 
 /* Plain type for the text, handwriting kept for the drawings */
-h1,h2,h3,header b,.stats b,.proof b,.punch,#wt,#say h3,#n{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.01em}svg text{font-family:"Shantell Sans","Comic Sans MS",cursive}
+h1,h2,h3,header b,.stats b,.proof b,.punch,#wt,#say h3,#n{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.01em}svg text{font-family:"Shantell Sans","Comic Sans MS",cursive}.stats:has(>div:only-child){grid-template-columns:minmax(0,520px)}

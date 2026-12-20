@@ -33,15 +33,15 @@ small{font-size:15px;color:var(--soft)}
 
 @media (max-width:379px){#walk #steps{gap:2px}#walk #steps button{font-size:11.5px}}@media (max-width:339px){#walk #steps{gap:1px;padding:0 4px 5px}#walk #steps button{font-size:11px}}  /* 7 steps fit a 320 px phone */
 </style>
-<link rel="stylesheet" href="site.css?v=3"></head><body>
+<link rel="stylesheet" href="site.css?v=4"></head><body>
 <header class="band sun" style="padding-bottom:0"><div class="in"><div><b>Vlad Katsman</b> &nbsp;AI and computer vision projects, in doodles</div>
 <nav><a href="index.html">All projects</a><a href="https://www.linkedin.com/in/katsmanv">LinkedIn</a><a href="mailto:katsmanva@gmail.com">katsmanva@gmail.com</a></nav></div></header>
 <main>
 <section class="band sun"><div class="in hero">
 <div class="intro"><h1>Find farm fields from space</h1>
 <div><p class="fact">Ricult, computer vision engineer, 2019. Proof of concept</p>
-<p>How one extra answer, the border line, made the model find the fields one by one.</p></div></div>
-<div class="stats"><div><b>My idea, end to end</b><span>I suggested the project and did every part</span></div><div><b>Image in, map out</b><span>field borders with map coordinates</span></div></div>
+<p>How satellite images became field borders on the map, for an algorithm that predicts growing conditions.</p></div></div>
+<div class="stats"><div><b>From idea to project</b><span>I suggested the project and delivered it end to end</span></div><div><b>Lower costs, higher accuracy, a simpler app</b><span>the model finds the fields, instead of farmers marking them by hand in the app</span></div></div>
 <div class="story">
 <div><span class="tag">Problem</span><p>Ricult had an algorithm that predicts the growing conditions on a farm from satellite sensor data. It needs to know where the farm land is, and borders drawn by hand are hard to get.</p><div class="duo"><figure><svg id="all" class="paper" role="img" aria-label="Dots of sensor data over the whole area"></svg><figcaption><b>Sensor data for the whole area</b>The road, the river and the houses are in it too</figcaption></figure><figure><svg id="only" class="paper" role="img" aria-label="Dots of sensor data only inside the fields"></svg><figcaption><b>Sensor data for the fields</b>Only the places where something grows</figcaption></figure></div></div>
 <div><span class="tag">Key decision</span><p>Add a third answer to field and not field: the border line around each field. Neighbors no longer melt into one big shape, and the model finds the fields one by one.</p><div class="duo"><figure><svg id="melt" class="paper" role="img" aria-label="Four fields marked as one big shape"></svg><figcaption><b>Field or not field</b>One big shape</figcaption></figure><figure><svg id="ring" class="paper" role="img" aria-label="Four fields, each with a border line around it"></svg><figcaption><b>With the border line</b>Four separate fields</figcaption></figure></div></div>
