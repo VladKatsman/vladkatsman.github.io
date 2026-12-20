@@ -749,7 +749,7 @@
       stroke: GREEN,
       strokeWidth: 3.4
     });
-    word(six[3], 784, 124, 'Lockout', 36, GREEN, 'start');
+    word(six[3], 784, 124, 'Done by AI', 36, GREEN, 'start');
     word(six[3], 784, 158, 'The AI finishes the study', 22, SOFT, 'start', 600);
     el(six[3], 'use', {
       href: '#xr0',
@@ -1159,7 +1159,7 @@
     ['Zoom', 'Zoom in on the organ', 'On the whole image, a small spot in the lung is only a few pixels. A close-up of the lungs makes it much bigger, so a model can see it. Other organs, like the heart, get their own close-ups.', V3],
     ['Read', 'One model reads the whole chest', 'Today, almost every finding has its own model. One chest model reads all chest findings at once, so it learns how look-alikes differ. It also shows where it sees each finding.', V3],
     ['Join', 'Same spot, two images', 'Each finding gets an address: the organ, the nearest vertebra and the side. The side view gives the vertebra. The view from above adds the side, from the metal letter L. Same address, same finding.', V5],
-    ['Decide', 'Lock out, or send to a person', 'If the AI is sure about every finding, it finishes the study by itself: a lockout. It returns each finding with its place. If one finding is unsure, a human specialist reads the study.', V6]
+    ['Decide', 'Finish it, or send to a person', 'If the AI is sure about every finding, it finishes the whole study on its own. It returns each finding with its place. If one finding is unsure, a human specialist reads the study.', V6]
   ];
   S.more = [1000, 600, 800, 1200, 600, 600, 1500, 2000, 3000, 3000];
   let i = 0,

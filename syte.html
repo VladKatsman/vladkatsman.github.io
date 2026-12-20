@@ -1,7 +1,19 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Vlad Katsman: tag every detail, find a similar product</title>
+<meta name="description" content="How each team got to decide about its own part, so new models reached stores much sooner.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vlad Katsman">
+<meta property="og:url" content="https://vladkatsman.github.io/syte.html">
+<meta property="og:title" content="Tag every detail, find a similar product">
+<meta property="og:description" content="How each team got to decide about its own part, so new models reached stores much sooner.">
+<meta property="og:image" content="https://vladkatsman.github.io/share_home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Under the title Senior AI/ML engineer, computer vision: six hand-drawn project cards: a self-checkout, a tagged shirt, a dog with an X-ray of its chest, AI agents for security alerts, farm fields with corner coordinates, and hair in three colors">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A portfolio page that explains a computer vision project for online stores with hand-drawn doodles. The visitor steps through a drawn store page: a detector finds a shirt, jeans and shoes, the shirt is cut out and turned upright, tags pop up, and the shirt lands on a map of similar products. A playground lets the visitor set the tags of a shirt, jeans, a dress, jewelry or a sofa and see the doodle change. Bright yellow, plain text with marker-style drawings.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Inter+Tight:wght@700;800&family=Shantell+Sans:wght@400;600;800&display=swap">
 <style>
@@ -44,7 +56,7 @@ small{font-size:15px;color:var(--soft)}
 @media(max-width:379px){#walk #steps{gap:2px}#walk #steps button{font-size:12px}}
 @media(max-width:339px){#walk #steps button{font-size:11px}}
 </style>
-<link rel="stylesheet" href="site.css?v=4"></head><body>
+<link rel="stylesheet" href="site.css?v=5"></head><body>
 <header class="band sun" style="padding-bottom:0"><div class="in"><div><b>Vlad Katsman</b> &nbsp;AI and computer vision projects, in doodles</div>
 <nav><a href="index.html">All projects</a><a href="https://www.linkedin.com/in/katsmanv">LinkedIn</a><a href="mailto:katsmanva@gmail.com">katsmanva@gmail.com</a></nav></div></header>
 <main>
@@ -56,7 +68,7 @@ small{font-size:15px;color:var(--soft)}
 <div class="story">
 <div><span class="tag">Problem</span><p>A new model went through 8 or 9 steps, and each step had a meeting with all five teams: annotation, training, engineering, product and deployment. Usually only one or two teams had something to deliver. One cycle took about 3 months.</p></div>
 <div><span class="tag">Key decision</span><p>I redesigned the pipeline for training, evaluation and deployment, and we made the decisions scoped: each team decides about its own part. All five teams meet only twice: at the start of the cycle, and before deployment.</p></div>
-<div class="wide"><figure><svg id="meet" class="paper" viewBox="0 0 770 520" role="img" aria-label="First the camera shows Before: five teams sit in 9 meetings, from the start of the cycle on; most of them are asleep, while only one or two teams have something to deliver. A calendar counts the days, and the new model reaches the stores after about 3 months. Then it shows After: all the teams meet on day 1 to start the cycle, three of them meet once in the middle, each team works on its own part, and all of them meet again on day 21 before deployment; the new model reaches the stores after about 3 weeks."></svg></figure>
+<div class="wide"><figure><svg id="meet" class="paper" viewBox="0 0 770 520" role="img" aria-label="First the camera shows Before: five teams sit in 9 meetings, from the start of the cycle on; most of them are asleep, while only one or two teams have something to deliver. A calendar counts the days, and the new model reaches the stores after about 3 months. Then it shows After: all the teams meet on day 1 to start the cycle, three of them meet once in the middle, each team works on its own part, and all of them meet again on day 21 before deployment; the new model reaches the stores after about 3 weeks."></svg><figcaption class="ph">The five teams, from left: annotation, training, engineering, product, deployment</figcaption></figure>
 <button id="go" style="margin-top:16px;padding:6px 18px">Play</button></div>
 <div><span class="tag">My part</span><p>For the attributes, I re-collected and cleaned the datasets, trained the models and built the tests. For similar products, I built the similarity engine: the encoder that turns a product photo into a point on the map. I also refined its dataset in a few rounds. The recommendation part was not my work.</p></div>
 <div><span class="tag">Result</span><p>One cycle now takes about 3 weeks instead of about 3 months.</p></div>
@@ -78,9 +90,9 @@ small{font-size:15px;color:var(--soft)}
 <p>This dataset was partly built already. I refined it in a few rounds, to understand what makes a group of products similar, and how much we can trust the marks. Some pairs are clear. For other pairs, the answer depends on the person.</p>
 <div class="pair three"><figure><svg id="pair1" class="paper" viewBox="0 0 600 400" role="img" aria-label="Two green dresses of the same cut, one with flowers and one with dots, marked similar"></svg><figcaption><b>Clear: similar</b>The same cut and color. Only the texture is different</figcaption></figure>
 <figure><svg id="pair2" class="paper" viewBox="0 0 600 400" role="img" aria-label="A green midi dress with short sleeves and a green maxi dress with long sleeves, both with flowers, marked with a question mark"></svg><figcaption><b>Not clear: it depends</b>The same color and pattern, but longer, with long sleeves. Some people say similar, and some do not</figcaption></figure>
-<figure><svg id="pair3" class="paper" viewBox="0 0 600 400" role="img" aria-label="A green midi dress with flowers and a short black dress with no sleeves, marked not similar"></svg><figcaption><b>Clear: not similar</b>Both are dresses, but the length, sleeves, color and pattern are all different</figcaption></figure></div><p><a href="index.html">Back to the main page: all projects</a></p></div></section>
+<figure><svg id="pair3" class="paper" viewBox="0 0 600 400" role="img" aria-label="A green midi dress with flowers and a short black dress with no sleeves, marked not similar"></svg><figcaption><b>Clear: not similar</b>Both are dresses, but the length, sleeves, color and pattern are all different</figcaption></figure></div><p><a href="xray.html">Next project: an AI that reads pet X-rays</a><br><a href="index.html">Back to the main page: all projects</a></p></div></section>
 </main>
-<footer class="band"><div class="in"><small>Every picture here is a doodle that shows the idea. There are no company images, data or real model results. The products and prices are made up.</small></div></footer>
+<footer class="band"><div class="in"><p class="contact">Contact: <a href="https://www.linkedin.com/in/katsmanv">LinkedIn</a> &middot; <a href="mailto:katsmanva@gmail.com">katsmanva@gmail.com</a></p><small>Every picture here is a doodle that shows the idea. There are no company images, data or real model results. The products and prices are made up.</small></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
 <script src="walk.js?v=2"></script>
 <script src="site.js?v=2"></script><script src="syte.js?v=2"></script></body></html>

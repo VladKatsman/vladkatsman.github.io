@@ -49,3 +49,5 @@ header.band{padding-top:22px}section.band:first-of-type{padding-top:18px}
 
 /* Plain type for the text, handwriting kept for the drawings */
 h1,h2,h3,header b,.stats b,.proof b,.punch,#wt,#say h3,#n{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.01em}svg text{font-family:"Shantell Sans","Comic Sans MS",cursive}.stats:has(>div:only-child){grid-template-columns:minmax(0,520px)}
+.contact{margin:0 0 8px;font-weight:600}.contact a{color:inherit}
+.ph{display:none}@media(max-width:599px){.ph{display:block;font-size:14px}}
